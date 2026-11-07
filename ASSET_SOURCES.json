@@ -1,0 +1,102 @@
+{
+  "opencv_zoo_commit": "48b10fa505aeb51fbd127fc60a5c660040e823b7",
+  "opencv_zoo_repository": "https://github.com/opencv/opencv_zoo",
+  "dataset_source": "https://www.cl.cam.ac.uk/research/dtg/attarchive/facedatabase.html",
+  "assets": [
+    {
+      "path": "vendor/opencv_zoo/face_detection_yunet/demo.py",
+      "url": "https://raw.githubusercontent.com/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_detection_yunet/demo.py",
+      "sha256": "edd51490180e29a2e5dd8ff6232d91a6ded10f2da1f72cf86099317e5b5cae66",
+      "bytes": 6212
+    },
+    {
+      "path": "vendor/opencv_zoo/face_detection_yunet/yunet.py",
+      "url": "https://raw.githubusercontent.com/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_detection_yunet/yunet.py",
+      "sha256": "8115b70ce52f514958d9df23fded86729880aec02ee38f0ea18feebce360099a",
+      "bytes": 1948
+    },
+    {
+      "path": "vendor/opencv_zoo/face_detection_yunet/README.md",
+      "url": "https://raw.githubusercontent.com/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_detection_yunet/README.md",
+      "sha256": "a140c9e9574ff99d3dc1c435d5e8b5e60690dc91597e66387cbbb52be12cce4c",
+      "bytes": 3221
+    },
+    {
+      "path": "vendor/opencv_zoo/face_detection_yunet/LICENSE",
+      "url": "https://raw.githubusercontent.com/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_detection_yunet/LICENSE",
+      "sha256": "c83b8120c50ccbd4c4f96edf53141bdd566ebb8f8e9227e415326aa1b1aba958",
+      "bytes": 1085
+    },
+    {
+      "path": "vendor/opencv_zoo/face_recognition_sface/demo.py",
+      "url": "https://raw.githubusercontent.com/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_recognition_sface/demo.py",
+      "sha256": "907e28b2e4e620fbc2aa4b66229c7142356aa23ebfa12fd9798966379a671e51",
+      "bytes": 7034
+    },
+    {
+      "path": "vendor/opencv_zoo/face_recognition_sface/sface.py",
+      "url": "https://raw.githubusercontent.com/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_recognition_sface/sface.py",
+      "sha256": "a2351d8387a0fc6b4ddb5f13f5e30d2afa32bc25ede9d80c39d1ebf212a48ef7",
+      "bytes": 2277
+    },
+    {
+      "path": "vendor/opencv_zoo/face_recognition_sface/README.md",
+      "url": "https://raw.githubusercontent.com/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_recognition_sface/README.md",
+      "sha256": "e090e126f3fb5c0b0b2d84ee644b17e42a70b2e45a90616814970b811e91d063",
+      "bytes": 2267
+    },
+    {
+      "path": "vendor/opencv_zoo/face_recognition_sface/LICENSE",
+      "url": "https://raw.githubusercontent.com/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_recognition_sface/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358
+    },
+    {
+      "path": "vendor/opencv_zoo/README.md",
+      "url": "https://raw.githubusercontent.com/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/README.md",
+      "sha256": "a8418a86917ed51da8cb9a443e9fd7048f2218275f9fbf98262d452a5a043ca3",
+      "bytes": 7313
+    },
+    {
+      "path": "models/face_detection_yunet_2023mar.onnx",
+      "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_detection_yunet/face_detection_yunet_2023mar.onnx",
+      "sha256": "8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4",
+      "bytes": 232589
+    },
+    {
+      "path": "models/face_recognition_sface_2021dec.onnx",
+      "url": "https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/face_recognition_sface/face_recognition_sface_2021dec.onnx",
+      "sha256": "0ba9fbfa01b5270c96627c4ef784da859931e02f04419c829e83484087c34e79",
+      "bytes": 38696353
+    },
+    {
+      "path": "data/public_samples/att_faces.zip",
+      "url": "https://www.cl.cam.ac.uk/research/dtg/attarchive/pub/data/att_faces.zip",
+      "sha256": "509d763bd2276aa054d260d7f1000e8be212738134f2f83d8ff13bc2adf1c8ec",
+      "bytes": 3769022
+    },
+    {
+      "path": "data/public_samples/DATASET_SOURCE.html",
+      "url": "https://www.cl.cam.ac.uk/research/dtg/attarchive/facedatabase.html",
+      "sha256": "98a24504df620be3b24c90ce1eb4d2be80b41f1311167963c05fe55ec9c5d4c1",
+      "bytes": 6036
+    }
+  ],
+  "dataset": {
+    "name": "AT&T Database of Faces (formerly ORL)",
+    "images": 400,
+    "subjects": 40,
+    "width": 92,
+    "height": 112,
+    "format": "PGM grayscale",
+    "manifest": "data/public_samples/manifest.csv",
+    "splits": {
+      "enrollment": 150,
+      "validation": 60,
+      "test": 90,
+      "unknown_validation": 50,
+      "unknown_test": 50
+    },
+    "protocol": "Team-defined deterministic split; not an official benchmark protocol."
+  }
+}

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.deps/
+data/private/
+output/attendance.csv
+output/private/
+*.log
+models/*.onnx
+data/public_samples/orl/
+data/public_samples/att_faces.zip
+output/demo/gallery.json
+output/smoke_test.csv

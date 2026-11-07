@@ -1,0 +1,44 @@
+EDITABLE REPORT SOURCE
+
+The PDF layout is authored in report/build_report.py. Report.txt is an editable
+plain-text companion for review; it is not the input to the PDF generator.
+
+Keep the source folder structure together. The builder reads the supplied
+report/assets images, ASSET_SOURCES.json and the existing evaluation JSON files
+under output/demo. It does not open a camera, download data or rerun evaluation.
+The smaller report-source ZIP needs no application models or raw photographs.
+
+TO FILL THE REQUESTED PLACEHOLDERS
+
+Open report/build_report.py in a text editor. Near the top, change:
+
+    REPO_URL = '[INSERT REPO URL]'
+    COLLECTION_DATES = ['[DATE]', '[DATE]', '[DATE]']
+
+The three dates are enrollment, validation and final-test collection sessions.
+Each timeline row retains Areej Mohamed as the responsible member. A real HTTP
+or HTTPS repository URL becomes clickable after rebuilding; the placeholder is
+deliberately not linked.
+
+TO REBUILD
+
+Use Windows and Python 3.12. The original Segoe UI and Consolas fonts must be
+available in C:/Windows/Fonts to preserve the report's appearance. These fonts
+are not redistributed in the source ZIP.
+
+From the extracted project/source root:
+
+    python -m pip install -r report/requirements_report.txt
+    python report/build_report.py
+
+The builder writes report/Attendance_Without_a_Register_Project_Report.pdf
+and refreshes report/Report.txt. An optional --output argument chooses another
+PDF destination. The full source also allows editing wording and coordinates;
+visually inspect all pages after making layout changes.
+
+RESULTS AND ATTRIBUTION
+
+The measured results and charts are preserved from the supplied project.
+Keep them unchanged unless new evaluation is actually carried out. Report
+figures include AT&T Laboratories Cambridge photographs and actual recorded
+decisions. Source attributions are retained in the PDF and ASSET_SOURCES.json.

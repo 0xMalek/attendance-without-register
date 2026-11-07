@@ -1,0 +1,74 @@
+{
+  "run_time": "2026-11-07T21:13:02+02:00",
+  "dataset": "AT&T Database of Faces (ORL), full 400 original PGM images",
+  "split_counts": {
+    "enrollment": 150,
+    "validation": 60,
+    "test": 90,
+    "unknown_validation": 50,
+    "unknown_test": 50
+  },
+  "manifest_sha256": "1f35985e03b280c46d34b5c98583fafe251e71b9966cdc5c9e45f9c1877b0e46",
+  "enrolled_identities": 30,
+  "valid_enrollment_images": 150,
+  "enrollment_errors": [],
+  "threshold_policy": "Fixed OpenCV tutorial baseline 0.363 by default, shared with the CLI. No threshold selected using the final test set.",
+  "selected_threshold": 0.363,
+  "validation": {
+    "threshold": 0.363,
+    "known_total": 60,
+    "known_correct": 60,
+    "known_wrong_identity": 0,
+    "known_rejected": 0,
+    "known_identification_rate": 1.0,
+    "unknown_total": 50,
+    "unknown_false_accepts": 0,
+    "unknown_rejected": 50,
+    "unknown_false_accept_rate": 0.0,
+    "face_status_counts": {
+      "recognized": 110
+    },
+    "unknown_detection_failures": 0
+  },
+  "test": {
+    "threshold": 0.363,
+    "known_total": 90,
+    "known_correct": 90,
+    "known_wrong_identity": 0,
+    "known_rejected": 0,
+    "known_identification_rate": 1.0,
+    "unknown_total": 50,
+    "unknown_false_accepts": 5,
+    "unknown_rejected": 45,
+    "unknown_false_accept_rate": 0.1,
+    "face_status_counts": {
+      "recognized": 140
+    },
+    "unknown_detection_failures": 0
+  },
+  "logging_replay": {
+    "recognized_image_attempts": 95,
+    "unique_csv_records": 30,
+    "deliberate_repeat_attempts": 95,
+    "deliberate_repeats_suppressed": 95
+  },
+  "processing": {
+    "images_measured": 250,
+    "mean_ms": 15.421348399991984,
+    "median_ms": 15.354999999544816,
+    "note": "CPU detect+align+embed+gallery match per still image; not live webcam FPS."
+  },
+  "environment": {
+    "python": "3.12.14",
+    "opencv": "4.12.0",
+    "numpy": "2.2.6",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+  },
+  "limitations": [
+    "Historical, tightly cropped grayscale faces; not a classroom validation.",
+    "No live webcam or human volunteer session was run by the assistant.",
+    "No liveness or anti-spoofing component.",
+    "Threshold must be revalidated for new identities and camera conditions."
+  ]
+}

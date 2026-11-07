@@ -1,0 +1,146 @@
+{
+  "credit": "AT&T Laboratories Cambridge / original public Database of Faces photographs",
+  "note": "Photographs are only resized for the report. Cover landmarks and boxes are actual YuNet detections.",
+  "cover_detections": [
+    {
+      "path": "orl/s1/8.pgm",
+      "box_xywh": [
+        10.757850646972656,
+        5.528541564941406,
+        71.81539154052734,
+        102.17251586914062
+      ],
+      "landmarks_xy": [
+        30.772428512573242,
+        43.67366027832031,
+        65.0966567993164,
+        44.12754440307617,
+        49.25370407104492,
+        64.84082794189453,
+        33.71320343017578,
+        79.62028503417969,
+        62.54163360595703,
+        80.82008361816406
+      ],
+      "detection_confidence": 0.9318873286247253
+    },
+    {
+      "path": "orl/s6/8.pgm",
+      "box_xywh": [
+        16.962539672851562,
+        25.06859588623047,
+        70.7785873413086,
+        86.04824829101562
+      ],
+      "landmarks_xy": [
+        37.86992645263672,
+        59.216712951660156,
+        68.8699722290039,
+        58.37969207763672,
+        55.5220947265625,
+        76.40788269042969,
+        41.690635681152344,
+        88.57655334472656,
+        68.63764953613281,
+        87.97322082519531
+      ],
+      "detection_confidence": 0.9321774840354919
+    },
+    {
+      "path": "orl/s11/8.pgm",
+      "box_xywh": [
+        16.35464859008789,
+        15.433998107910156,
+        68.77994537353516,
+        91.46273040771484
+      ],
+      "landmarks_xy": [
+        35.98375701904297,
+        50.02428436279297,
+        69.76875305175781,
+        50.659584045410156,
+        53.84138870239258,
+        67.941162109375,
+        36.910804748535156,
+        81.66114807128906,
+        65.30799102783203,
+        82.28630828857422
+      ],
+      "detection_confidence": 0.9231773614883423
+    },
+    {
+      "path": "orl/s16/8.pgm",
+      "box_xywh": [
+        3.9224014282226562,
+        12.135406494140625,
+        71.61831665039062,
+        97.84396362304688
+      ],
+      "landmarks_xy": [
+        18.954776763916016,
+        49.29350280761719,
+        50.27021026611328,
+        49.83893966674805,
+        31.50423812866211,
+        68.4581527709961,
+        21.566455841064453,
+        81.86482238769531,
+        46.98048782348633,
+        82.92002868652344
+      ],
+      "detection_confidence": 0.9299198985099792
+    }
+  ],
+  "test_examples": [
+    {
+      "label": "Correct identification",
+      "path": "orl/s1/8.pgm",
+      "true_id": "public_s01",
+      "true_status": "Enrolled",
+      "predicted_id": "public_s01",
+      "best_id": "public_s01",
+      "score": 0.8237186074256897,
+      "threshold": 0.363,
+      "split": "test",
+      "correct": true
+    },
+    {
+      "label": "Correct rejection",
+      "path": "orl/s39/7.pgm",
+      "true_id": "public_s39",
+      "true_status": "Unenrolled",
+      "predicted_id": "Unknown",
+      "best_id": "public_s15",
+      "score": 0.26176026463508606,
+      "threshold": 0.363,
+      "split": "unknown_test",
+      "correct": true
+    },
+    {
+      "label": "False acceptance",
+      "path": "orl/s37/5.pgm",
+      "true_id": "public_s37",
+      "true_status": "Unenrolled",
+      "predicted_id": "public_s28",
+      "best_id": "public_s28",
+      "score": 0.3728138208389282,
+      "threshold": 0.363,
+      "split": "unknown_test",
+      "correct": false
+    }
+  ],
+  "figures": {
+    "cover_faces.png": [
+      900,
+      1000
+    ],
+    "dataset_contact_sheet.png": [
+      1800,
+      750
+    ],
+    "test_examples.png": [
+      1800,
+      650
+    ]
+  }
+}

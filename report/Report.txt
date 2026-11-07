@@ -1,0 +1,484 @@
+COMPUTER VISION / PROJECT 03
+
+07 NOVEMBER 2026
+
+Attendance
+
+without a
+
+register
+
+A face recognition attendance prototype
+with a complete public dataset, reproducible
+Python code and measured test results.
+
+IMPLEMENTATION / DATASET / EVIDENCE
+
+400
+
+original public images
+
+30
+
+enrolled demo identities
+
+20
+
+automated checks passed
+
+THE PROJECT TEAM
+
+Yousuf Alqady
+
+241017109
+
+Areej Mohamed
+
+241014050
+
+Malek Osama Mohammed
+
+241016809
+
+Code submission
+
+GitHub repository: https://github.com/0xMalek/attendance-without-register
+
+A ZIP copy of the full project is also submitted.
+
+INSIDE
+
+Concept 02    Data 03    Algorithms 04    Results 05-06
+
+Code 07    Classroom plan and references 08
+
+ATTENDANCE WITHOUT A REGISTER
+
+PROJECT 03 / COMPUTER VISION
+
+01 + 02 / THE IDEA AND THE TEAM
+
+Paper registers are slow to complete. They also allow proxy attendance when someone signs for another student.
+
+A practical attendance workflow
+
+One student approaches the camera; a confirmed match saves one session record.
+
+IMPLEMENTATION AND DATASET REPORT
+
+02 / 08
+
+
+======================================================================
+
+
+The student journey
+
+01
+
+Enroll
+
+Capture several images and save a face template.
+
+02
+
+Recognize
+
+Detect the face and compare it with the gallery.
+
+03
+
+Confirm
+
+Require five consecutive matches to one identity.
+
+04
+
+Record
+
+Save one check-in for the student and session.
+
+Team responsibilities
+
+Student and ID | Primary contribution | Review deliverable
+
+Yousuf Alqady
+241017109 | Webcam input, YuNet detection and face alignment. | Detection interface and camera behavior.
+
+Areej Mohamed
+241014050 | Data collection, labeling, evaluation and report preparation. | Dataset manifest and measured results.
+
+Malek Osama Mohammed
+241016809 | SFace matching, enrollment storage, CSV logging and integration. | End-to-end pipeline and attendance export.
+
+All three members review the code, debug the prototype and contribute to the final demonstration.
+
+What the prototype does
+
+Functional behavior
+Capture and enroll faces; recognize from a webcam or still image; label low-scoring matches Unknown; export attendance to CSV; prevent repeated entries for the same student and session.
+
+Operating boundary
+One face at a time, one local log writer, a laptop and a webcam. Session IDs distinguish lectures. Student IDs remain text so leading zeros are preserved.
+
+Limitation: no liveness or anti-spoofing is implemented, so a photograph could fool the system.
+
+ATTENDANCE WITHOUT A REGISTER
+
+PROJECT 03 / COMPUTER VISION
+
+03 / THE DATASET
+
+Real photographs and a clear split
+
+The complete AT&T Database of Faces, formerly ORL, is included: 40 subjects with 10 original grayscale photographs each. Credit: AT&T Laboratories Cambridge [1].
+
+IMPLEMENTATION AND DATASET REPORT
+
+03 / 08
+
+
+======================================================================
+
+
+400
+
+images
+
+40
+
+anonymous subjects
+
+92 x 112
+
+pixels per image
+
+Purpose | Subjects | Image numbers | Count
+
+Enrollment gallery | s1 to s30 | 1 to 5 | 150
+
+Known validation | s1 to s30 | 6 and 7 | 60
+
+Unknown validation | s31 to s35 | 1 to 10 | 50
+
+Known final test | s1 to s30 | 8 to 10 | 90
+
+Unknown final test | s36 to s40 | 1 to 10 | 50
+
+150 GALLERY / 110 VALIDATION / 140 FINAL TEST
+
+Original AT&T/ORL photographs with public subject labels, not university identities.
+
+Protocol. Images are disjoint by file; only s1-s30 enter the gallery. Unknown validation and test identities are different people. This project-defined split has no capture-session labels.
+
+Data plan. AT&T/ORL is used now for evaluation. We will collect student data in 3 separate sessions: 10 enrolled students x 15 enrollment + 10 x 5 validation + 10 x 10 test + 3 unknown volunteers x 10 = 330 images. Written consent is required; images stay locally in data/private/, are not published and are deletable on request. The collection timeline is on page 8.
+
+ATTENDANCE WITHOUT A REGISTER
+
+PROJECT 03 / COMPUTER VISION
+
+04 / THE ALGORITHMS
+
+From pixels to attendance
+
+Pretrained YuNet and SFace models provide the vision components. The Python application adds enrollment, identity matching, confirmation and persistent attendance logging [2-4].
+
+IMPLEMENTATION AND DATASET REPORT
+
+04 / 08
+
+
+======================================================================
+
+
+We chose the lightweight YuNet + SFace pipeline for CPU-only operation, pretrained models and open licenses (MIT / Apache 2.0). No model training is done.
+
+01
+
+Detect
+
+YuNet + five landmarks
+
+02
+
+Align
+
+Crop a normalized face
+
+03
+
+Embed
+
+SFace: 128 values
+
+04
+
+Match
+
+Cosine score >= 0.363
+
+05
+
+Confirm
+
+Five matching frames
+
+06
+
+Record
+
+Student + session in CSV
+
+Enrollment follows the same detect, align and embed steps. Each student's template is the normalized mean of their normalized enrollment embeddings. The public gallery contains 30 such templates.
+
+The matching rule
+
+score = dot(normalize(query), normalize(template))
+
+A score below the threshold returns Unknown; otherwise the largest cosine score selects the identity. The 0.363 threshold is the OpenCV example default; we will tune it on our own validation set before the final classroom test.
+
+Frames with no face or multiple faces reset live confirmation. A change of identity also restarts the five-frame count. The CSV is checked before writing, so restarting the program does not create another entry for the same student and session.
+
+Setting | Value | Meaning
+
+Detector confidence | 0.8 | Accept a face detection, before identity matching.
+
+Recognition threshold | 0.363 | Fixed OpenCV tutorial baseline; not classroom-tuned.
+
+Live confirmation | 5 frames | Consecutive recognition of the same identity.
+
+Duplicate key | student_id + session_id | At most one saved record per student per lecture.
+
+ATTENDANCE WITHOUT A REGISTER
+
+PROJECT 03 / COMPUTER VISION
+
+04 / TEST RESULTS
+
+What the tests actually show
+
+The final test contains 90 images of enrolled people and 50 images of unenrolled people. Both outcomes are reported separately at the fixed cosine threshold of 0.363.
+
+IMPLEMENTATION AND DATASET REPORT
+
+05 / 08
+
+
+======================================================================
+
+
+Enrolled faces identified correctly
+
+90/90
+
+90 correct identities / 0 wrong identities / 0 rejected
+
+Unknown faces correctly rejected
+
+45/50
+
+45 rejected / 5 falsely accepted as an enrolled identity
+
+Validation and final test
+
+Measure | Validation | Final test
+
+Known images identified correctly | 60/60 | 90/90
+
+Unknown images rejected | 50/50 | 45/50
+
+Unknown images falsely accepted | 0/50 | 5/50
+
+20 automated checks passed
+
+09
+
+Storage and logging
+
+Persistence, malformed files and duplicate prevention.
+
+06
+
+Real-model inference
+
+Blank, multiple-face, valid-face and model-error behavior.
+
+05
+
+Simulated camera logic
+
+Confirmation resets, identity changes and camera cleanup.
+
+Timing: mean 15.4 ms per still image across 250 images on the tested CPU. This covers detection, alignment, embedding and matching; it is not a live webcam FPS measurement. Evidence: output/demo/metrics.json and test_results.txt.
+
+ATTENDANCE WITHOUT A REGISTER
+
+PROJECT 03 / COMPUTER VISION
+
+04 / DECISION EXAMPLES
+
+Correct matches and real errors
+
+These held-out public images show why enrolled-person identification and unknown-face rejection must be assessed separately. All decisions below come from predictions.csv.
+
+IMPLEMENTATION AND DATASET REPORT
+
+06 / 08
+
+
+======================================================================
+
+
+The false acceptance score is 0.372814, just above the 0.363 threshold. That query is actually public_s37, who is not enrolled, but the application returns public_s28. A consistent false match can still pass five-frame confirmation; duplicate prevention does not correct an identity error.
+
+Final-test similarity scores
+
+The chart describes the final-test scores at the existing default threshold. It is not a threshold-tuning result. The public split is small and tightly cropped, and it provides no estimate of classroom attendance performance.
+
+Image credit: AT&T Laboratories Cambridge. Cosine similarity ranges from -1 to 1; this plot shows the positive-score region observed in the test.
+
+ATTENDANCE WITHOUT A REGISTER
+
+PROJECT 03 / COMPUTER VISION
+
+05 / CODE AND REPRODUCIBILITY
+
+A package you can inspect and run
+
+Our team wrote the attendance package (vision.py, storage.py and __main__.py) and the project scripts. OpenCV Zoo YuNet/SFace demo files are vendored with their licenses.
+
+IMPLEMENTATION AND DATASET REPORT
+
+07 / 08
+
+
+======================================================================
+
+
+Code submission
+
+GitHub repository: https://github.com/0xMalek/attendance-without-register
+
+A ZIP copy of the full project is also submitted.
+
+File or folder | Role in the project
+
+attendance/vision.py | YuNet detection, face alignment, SFace embeddings and cosine matching.
+
+attendance/storage.py | Validated JSON gallery and persistent, duplicate-safe CSV records.
+
+attendance/__main__.py | Capture, enroll, image-check and live attendance commands.
+
+scripts/run_public_demo.py | Rebuild the public gallery and reproduce metrics and the CSV replay.
+
+scripts/run_checks.py | Run the 20 checks without accessing a physical camera.
+
+scripts/download_assets.py | Restore upstream files, models and data; verify recorded SHA-256 hashes.
+
+Repository structure
+
+attendance_project/
+
+|-- attendance/        # team package
+
+|-- scripts/           # team scripts
+
+|-- data/              # public + private
+
+|-- models/            # ONNX models
+
+|-- vendor/opencv_zoo/  # licensed demos
+
+`-- report/            # PDF and source
+
+Vendored models
+
+face_detection_yunet_2023mar.onnx
+
+face_recognition_sface_2021dec.onnx
+
+Pinned OpenCV Zoo revision
+
+48b10fa505aeb51fbd127fc60a5c660040e823b7
+
+YuNet: MIT. SFace: Apache 2.0. ASSET_SOURCES.json preserves source URLs, sizes and SHA-256 hashes for 13 upstream assets.
+
+Reproduce the public demonstration
+
+setup.bat
+
+run_demo.bat
+
+Run setup once on Windows, then the demo. Model and data files are already included; setup downloads only Python dependencies into .venv. Results appear under output/demo/.
+
+ATTENDANCE WITHOUT A REGISTER
+
+PROJECT 03 / COMPUTER VISION
+
+03 + 05 / CLASSROOM PLAN AND SOURCES
+
+From public demo to our class
+
+We use AT&T/ORL for the current evaluation. We will collect student photos for our class in three separate sessions using the schedule below.
+
+IMPLEMENTATION AND DATASET REPORT
+
+08 / 08
+
+
+======================================================================
+
+
+Student data collection timeline
+
+Session | Collection target | Images | Date | Responsible
+
+1 Enrollment | 10 enrolled students x 15 | 150 | [DATE] | Areej Mohamed
+
+2 Validation | 10 enrolled students x 5 | 50 | [DATE] | Areej Mohamed
+
+3 Final test | 10 enrolled students x 10 + 3 unknown volunteers x 10 | 130 | [DATE] | Areej Mohamed
+
+Total target: 330 images, not yet collected. We will obtain written consent. Student images will be stored locally in data/private/, never published and deletable on request.
+
+Capture, enroll and run
+
+python -m attendance capture --id 241016809 --name "Malek Osama Mohammed" --count 15
+
+python -m attendance enroll --id 241016809 --name "Malek Osama Mohammed" --images data/private/241016809/enrollment
+
+python -m attendance run --session CV-lecture-01
+
+Activate the project environment first. SPACE saves a capture; q quits. Repeat with each student's name and ID. README.txt documents the validation/test capture options and all command arguments.
+
+References and attribution
+
+[1] AT&T Laboratories Cambridge. The Database of Faces.
+
+https://www.cl.cam.ac.uk/research/dtg/attarchive/facedatabase.html
+
+[2] OpenCV. DNN-based Face Detection and Recognition.
+
+https://docs.opencv.org/4.x/d0/dd4/tutorial_dnn_face.html
+
+[3] OpenCV Zoo. YuNet source, model and license.
+
+https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
+
+[4] OpenCV Zoo. SFace source, model and license.
+
+https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface
+
+Source notices and dataset terms are preserved in THIRD_PARTY_NOTICES.txt.
+
+REQUIREMENT CHECKLIST
+
+1 Idea  p2
+
+2 Team  p2
+
+3 Dataset  p3, p8
+
+4 Algorithms  p4
+
+5 Code  p1, p7

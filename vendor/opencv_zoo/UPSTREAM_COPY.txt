@@ -1,0 +1,21 @@
+Official OpenCV Zoo source subset
+
+Repository: https://github.com/opencv/opencv_zoo
+Pinned commit: 48b10fa505aeb51fbd127fc60a5c660040e823b7
+Commit date: 2026-10-20T15:55:38Z
+
+The files in face_detection_yunet/ and face_recognition_sface/ are unmodified
+copies of the corresponding models/ directories' Python demos, helper modules,
+README files and LICENSE files. The repository README is also included.
+This is a source subset, not a complete Git clone. Original paths, source URLs,
+sizes and SHA-256 hashes are recorded in ../../ASSET_SOURCES.json.
+
+The project application in ../../attendance/ is separate integration code.
+Upstream demos provide detection/recognition components, not a complete
+attendance application. Model binaries are supplied separately in ../../models/.
+
+The copied YuNet demo defaults to a newer dynamic-shape model. This project's
+OpenCV 4.x application deliberately uses face_detection_yunet_2023mar.onnx.
+When running the upstream demo, set its --model argument to the supplied model
+and follow its --help output. The main project application uses its own model
+paths, so no upstream source was modified to change the defaults.

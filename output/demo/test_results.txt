@@ -1,0 +1,25 @@
+test_camera_is_released_when_camera_read_fails (test_cli.LiveAttendanceTests.test_camera_is_released_when_camera_read_fails) ... ok
+test_changing_identity_restarts_confirmation_and_extended_view_writes_once (test_cli.LiveAttendanceTests.test_changing_identity_restarts_confirmation_and_extended_view_writes_once) ... ok
+test_every_unrecognized_status_resets_consecutive_confirmation (test_cli.LiveAttendanceTests.test_every_unrecognized_status_resets_consecutive_confirmation) ... ok
+test_invalid_session_is_rejected_before_camera_open (test_cli.LiveAttendanceTests.test_invalid_session_is_rejected_before_camera_open) ... ok
+test_unknown_still_image_never_creates_an_attendance_log (test_cli.LiveAttendanceTests.test_unknown_still_image_never_creates_an_attendance_log) ... ok
+test_duplicate_rejected_after_restart_and_id_kept_as_text (test_storage.AttendanceTests.test_duplicate_rejected_after_restart_and_id_kept_as_text) ... ok
+test_existing_inconsistent_timestamp_rejected (test_storage.AttendanceTests.test_existing_inconsistent_timestamp_rejected) ... ok
+test_invalid_record_has_no_side_effects (test_storage.AttendanceTests.test_invalid_record_has_no_side_effects) ... ok
+test_malformed_csv_rejected_and_unchanged (test_storage.AttendanceTests.test_malformed_csv_rejected_and_unchanged) ... ok
+test_new_session_and_different_student_can_record (test_storage.AttendanceTests.test_new_session_and_different_student_can_record) ... ok
+test_enrollment_round_trip_and_normalized_mean (test_storage.GalleryTests.test_enrollment_round_trip_and_normalized_mean) ... ok
+test_invalid_ids_names_and_embeddings_rejected_without_mutation (test_storage.GalleryTests.test_invalid_ids_names_and_embeddings_rejected_without_mutation) ... ok
+test_malformed_gallery_not_silently_overwritten (test_storage.GalleryTests.test_malformed_gallery_not_silently_overwritten) ... ok
+test_reenrollment_replaces_identity_instead_of_adding_duplicate (test_storage.GalleryTests.test_reenrollment_replaces_identity_instead_of_adding_duplicate) ... ok
+test_blank_image_never_produces_an_identity (test_vision.RealVisionTests.test_blank_image_never_produces_an_identity) ... ok
+test_enrollment_identifies_separate_public_image (test_vision.RealVisionTests.test_enrollment_identifies_separate_public_image) ... ok
+test_invalid_thresholds_are_rejected (test_vision.RealVisionTests.test_invalid_thresholds_are_rejected) ... ok
+test_missing_models_have_actionable_error (test_vision.RealVisionTests.test_missing_models_have_actionable_error) ... ok
+test_multiple_faces_do_not_produce_an_attendance_identity (test_vision.RealVisionTests.test_multiple_faces_do_not_produce_an_attendance_identity) ... ok
+test_valid_face_without_enrollment_is_unknown (test_vision.RealVisionTests.test_valid_face_without_enrollment_is_unknown) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 0.457s
+
+OK

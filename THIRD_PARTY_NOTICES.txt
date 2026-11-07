@@ -1,0 +1,43 @@
+Third-party sources and notices
+
+1. OpenCV Zoo YuNet code and pretrained model
+Repository: https://github.com/opencv/opencv_zoo
+Commit: 48b10fa505aeb51fbd127fc60a5c660040e823b7
+Original directory: models/face_detection_yunet/
+License: MIT
+Copyright (c) 2020 Shiqi Yu <shiqi.yu@gmail.com>
+Full license: vendor/opencv_zoo/face_detection_yunet/LICENSE
+The original Python demo, helper, README and LICENSE are copied unchanged.
+The face_detection_yunet_2023mar.onnx model is copied unchanged into models/.
+
+2. OpenCV Zoo SFace code and pretrained model
+Repository: https://github.com/opencv/opencv_zoo
+Commit: 48b10fa505aeb51fbd127fc60a5c660040e823b7
+Original directory: models/face_recognition_sface/
+License: Apache License 2.0
+Full license: vendor/opencv_zoo/face_recognition_sface/LICENSE
+The original Python demo, helper, README and LICENSE are copied unchanged.
+The face_recognition_sface_2021dec.onnx model is copied unchanged into models/.
+Original demo notice: Copyright (C) 2021, Shenzhen Institute of Artificial
+Intelligence and Robotics for Society, all rights reserved. Third party
+copyrights are property of their respective owners.
+
+3. AT&T Database of Faces, formerly ORL
+Credit: AT&T Laboratories Cambridge and Olivetti Research Laboratory
+Source: https://www.cl.cam.ac.uk/research/dtg/attarchive/facedatabase.html
+Archive: https://www.cl.cam.ac.uk/research/dtg/attarchive/pub/data/att_faces.zip
+Source page: Copyright 2002 AT&T Laboratories Cambridge
+The source page requests credit to AT&T Laboratories Cambridge when using
+these images. The original source page and archive README are retained in
+data/public_samples/. No MIT/Apache/CC license is asserted for the dataset.
+This is a local educational copy of 400 original grayscale face photographs.
+The project-created manifest and split are distinct from the source dataset.
+
+4. Installed dependencies
+OpenCV and NumPy are runtime dependencies installed separately through pip.
+Their respective project licenses apply to the installed distributions.
+No claim is made that one license covers the entire collection of code,
+photographs, pretrained model files and dependencies.
+
+SHA-256 hashes, URLs and sizes are recorded in ASSET_SOURCES.json. There is
+no newly published team GitHub repository associated with this local package.
