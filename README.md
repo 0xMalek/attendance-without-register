@@ -8,9 +8,10 @@ University Computer Vision Project 03: a local face-recognition attendance proto
 
 | Member | Student ID | Role |
 | --- | --- | --- |
+| Malek Osama Mohammed | 241016809 | Face recognition, enrollment storage, CSV logging and integration |
 | Yousuf Alqady | 241017109 | Webcam input, face detection and alignment |
 | Areej Mohamed | 241014050 | Dataset collection and labeling, evaluation and documentation |
-| Malek Osama Mohammed | 241016809 | Face recognition, enrollment storage, CSV logging and integration |
+
 
 ## Run the public demonstration
 
