@@ -18,6 +18,9 @@ Section 6 runs LFW separately. See the external evaluation instructions below.
 
 LIVE WALKTHROUGH ON WINDOWS
 
+Malek Osama Mohammed will run the demo on his laptop. The offline test
+passed on that laptop with both models and all 400 ORL photos in place.
+
 Extract the entire ZIP and double-click OPEN_DEMO.bat. This demonstration
 uses public still images and the actual recognition models. It requires
 Python 3.10 to 3.12 with Tk support and internet for the first dependency

@@ -25,7 +25,11 @@ The team wrote the attendance package (`vision.py`, `storage.py` and `__main__.p
 
 ## Run the public demonstration
 
+**Malek Osama Mohammed** will present the application on his laptop. The offline test on that machine covered recognition, rejection, duplicate blocking, a false acceptance, a new lecture and CSV export. Both models and all 400 ORL photos are available locally.
+
 On Windows, extract the ZIP and double-click **OPEN_DEMO.bat**. Use Python 3.10–3.12 with Tk support. The first launch installs dependencies. The GitHub source ZIP downloads the pretrained models and ORL samples during setup. The full university ZIP includes both. This demonstration uses still images and leaves the camera off.
+
+**Before presenting**, run the demo once on the presentation laptop while online. Keep the extracted folder and its Python environment together. The walkthrough works offline after setup and needs no LFW download.
 
 1. Click **Check in** twice for an enrolled face. Only the first attempt adds a row.
 2. Select **Unknown visitor** and click **Check in**. The CSV stays unchanged.

@@ -11,9 +11,10 @@ The smaller report-source ZIP needs no application models or raw photographs.
 
 COLLECTION DATES
 
-Once the three sessions are scheduled, update the dates in report/build_report.py.
+Replace each Unscheduled entry in report/build_report.py only after the
+team has agreed on that session's date.
 
-    COLLECTION_DATES = ['[DATE]', '[DATE]', '[DATE]']
+    COLLECTION_DATES = ['Unscheduled', 'Unscheduled', 'Unscheduled']
 
 The three dates are enrollment, validation and final-test collection sessions.
 Each timeline row lists Areej Mohamed as the responsible member. REPO_URL

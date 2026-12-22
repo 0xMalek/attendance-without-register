@@ -38,7 +38,7 @@ PAIRS_URL = LFW['sources']['pairs.txt']['url']
 assert LFW['threshold']==0.363 and LFW['images']==13233 and LFW['identities']==5749
 assert V['scored']+V['unavailable']==V['total']==6000
 assert G['accepted']+G['rejected']==G['scored'] and G['scored']+G['unavailable']==5749
-COLLECTION_DATES = ['[DATE]', '[DATE]', '[DATE]']
+COLLECTION_DATES = ['Unscheduled', 'Unscheduled', 'Unscheduled']
 M = json.loads((PROJECT / 'output/demo/metrics.json').read_text())
 EXPERIMENT = json.loads((PROJECT / 'output/comparison/metrics.json').read_text())
 TRIALS = [r for r in EXPERIMENT['results'] if r['split']=='test']
@@ -449,11 +449,11 @@ text(right_x,557,A['opencv_zoo_commit'],7.0,'Mono',SLATE)
 para(right_x,583,WIDTH-270,'YuNet: MIT. SFace: Apache 2.0. ASSET_SOURCES.json preserves source URLs, sizes and SHA-256 hashes for 13 upstream assets.',8.4,11.7,SLATE)
 
 section(634,'Run the notebook or the desktop application',size=12.8)
-para(LEFT,659,WIDTH,'<b>Google Colab.</b> Open the link below or upload the included .ipynb file. Choose Runtime > Run all on a CPU. In section 5, select a public photo and try a second check-in to see how the CSV handles duplicates.',9.0,12.2)
+para(LEFT,659,WIDTH,'<b>Google Colab.</b> Choose Runtime > Run all on a CPU. If unavailable, run each cell with Shift+Enter. Section 5 demonstrates check-in and duplicate blocking. Section 6 downloads LFW separately (243 MB).',9.0,12.2)
 para(LEFT,691,WIDTH,f'<link href="{COLAB_URL}" color="#087f80"><font name="Mono">{COLAB_URL}</font></link>',8.2,11.0)
 end=command(715,'OPEN_DEMO.bat',width=WIDTH*.45)
 command(715,'run_demo.bat',width=WIDTH*.45,x=LEFT+WIDTH*.55)
-para(LEFT,751,WIDTH,'<b>Windows.</b> OPEN_DEMO.bat sets up the models and ORL data. Run run_demo.bat to repeat the test. Colab section 6 or scripts/evaluate_lfw.py downloads LFW separately (243 MB). See README.txt for setup.',8.6,11.5,SLATE)
+para(LEFT,751,WIDTH,'<b>Live demo.</b> Malek Osama Mohammed will run OPEN_DEMO.bat on his laptop. The app passed an offline test there with both models and all 400 ORL photos available locally. The demo uses public images.',8.6,11.5,SLATE)
 
 # ---------------------------------------------------------------------
 # 08 - LFW verification, planned classroom data and sources.
@@ -467,13 +467,13 @@ table(173,['LFW experiment','Attempts','Scored','No score','Result among scored 
 para(LEFT,263,WIDTH,f"<b>Pair verification.</b> The system matched {V['false_matches']:,} pairs of different people and missed {V['false_nonmatches']:,} pairs of the same person. It scored {V['coverage']:.2%} of all pairs. Counting unscored pairs as failures gives {V['correct_fraction_all']:.2%} correct overall. We used the threshold OpenCV reports for LFW [2] across all ten folds.",9.0,12.5)
 para(LEFT,309,WIDTH,f"<b>Gallery search.</b> Assuming all LFW people are unenrolled, {G['accepted']:,} of 5,749 attempts ({G['acceptance_per_attempt']:.2%}) produced potential false check-ins. The system rejected {G['rejected']:,} photos. Unscored images do not count as rejections. The two experiments reuse photos and measure different tasks.",9.0,12.5)
 
-section(365,'Student data collection timeline')
+section(365,'Student data collection plan')
 para(LEFT,390,WIDTH,'We will collect student photos for our class in three sessions. No volunteer session or live webcam test has taken place.',9.0,12.2,SLATE)
-table(417,['Session','Collection target','Images','Date','Responsible'],[
+table(417,['Session','Collection target','Images','Schedule','Responsible'],[
     ['1 Enrollment','10 enrolled students × 15','150',COLLECTION_DATES[0],'Areej Mohamed'],
     ['2 Validation','10 enrolled students × 5','50',COLLECTION_DATES[1],'Areej Mohamed'],
     ['3 Final test','10 enrolled students × 10\n3 unknown volunteers × 10','100\n30',COLLECTION_DATES[2],'Areej Mohamed'],
-],[67,208,44,64,WIDTH-383],8.5,6.0)
+],[67,195,44,77,WIDTH-383],8.5,6.0)
 para(LEFT,540,WIDTH,'<b>330 images planned.</b> We will obtain written consent before capture and store student photos locally in <font name="Mono">data/private/</font>. Photos will remain private, unpublished and deletable on request.',9.2,13.0)
 refs_y=588
 section(refs_y,'References and attribution',size=12.5)

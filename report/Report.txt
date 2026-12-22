@@ -434,7 +434,7 @@ YuNet: MIT. SFace: Apache 2.0. ASSET_SOURCES.json preserves source URLs, sizes a
 
 Run the notebook or the desktop application
 
-Google Colab. Open the link below or upload the included .ipynb file. Choose Runtime > Run all on a CPU. In section 5, select a public photo and try a second check-in to see how the CSV handles duplicates.
+Google Colab. Choose Runtime > Run all on a CPU. If unavailable, run each cell with Shift+Enter. Section 5 demonstrates check-in and duplicate blocking. Section 6 downloads LFW separately (243 MB).
 
 https://colab.research.google.com/drive/1xkvd_jYnZhg0HCoFt1dmtnMZSVOqxkaK
 
@@ -442,7 +442,7 @@ OPEN_DEMO.bat
 
 run_demo.bat
 
-Windows. OPEN_DEMO.bat sets up the models and ORL data. Run run_demo.bat to repeat the test. Colab section 6 or scripts/evaluate_lfw.py downloads LFW separately (243 MB). See README.txt for setup.
+Live demo. Malek Osama Mohammed will run OPEN_DEMO.bat on his laptop. The app passed an offline test there with both models and all 400 ORL photos available locally. The demo uses public images.
 
 ATTENDANCE WITHOUT A REGISTER
 
@@ -472,19 +472,19 @@ Pair verification. The system matched 3 pairs of different people and missed 35 
 
 Gallery search. Assuming all LFW people are unenrolled, 17 of 5,749 attempts (0.30%) produced potential false check-ins. The system rejected 5,015 photos. Unscored images do not count as rejections. The two experiments reuse photos and measure different tasks.
 
-Student data collection timeline
+Student data collection plan
 
 We will collect student photos for our class in three sessions. No volunteer session or live webcam test has taken place.
 
-Session | Collection target | Images | Date | Responsible
+Session | Collection target | Images | Schedule | Responsible
 
-1 Enrollment | 10 enrolled students × 15 | 150 | [DATE] | Areej Mohamed
+1 Enrollment | 10 enrolled students × 15 | 150 | Unscheduled | Areej Mohamed
 
-2 Validation | 10 enrolled students × 5 | 50 | [DATE] | Areej Mohamed
+2 Validation | 10 enrolled students × 5 | 50 | Unscheduled | Areej Mohamed
 
 3 Final test | 10 enrolled students × 10
 3 unknown volunteers × 10 | 100
-30 | [DATE] | Areej Mohamed
+30 | Unscheduled | Areej Mohamed
 
 330 images planned. We will obtain written consent before capture and store student photos locally in data/private/. Photos will remain private, unpublished and deletable on request.
 
