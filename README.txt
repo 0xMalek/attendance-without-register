@@ -3,9 +3,40 @@ Computer vision project by Yousuf Alqady, Areej Mohamed and Malek Osama Mohammed
 
 This project uses a webcam, YuNet face detection, SFace face embeddings and
 cosine similarity to identify an enrolled student and save attendance to CSV.
-It supports one student at a time. Unknown faces are not marked present.
+It supports one student at a time. Faces labeled Unknown do not create a row. False matches can still occur.
 A student's ID is recorded only once for the same session, including after a
 program restart. A different lecture should use a different session ID.
+
+GOOGLE COLAB
+
+Open Attendance_Without_a_Register.ipynb in Colab and choose Runtime > Run all.
+Section 5 uses the image command and a separate CSV for an interactive check-in.
+The notebook contains its own application source and downloads public assets.
+If Run all is unavailable, save a copy in Drive or use Shift+Enter per cell.
+https://colab.research.google.com/drive/1xkvd_jYnZhg0HCoFt1dmtnMZSVOqxkaK
+Section 6 runs LFW separately. See the external evaluation instructions below.
+
+LIVE WALKTHROUGH ON WINDOWS
+
+Extract the entire ZIP and double-click OPEN_DEMO.bat. This demonstration
+uses public still images and the actual recognition models. It requires
+Python 3.10 to 3.12 with Tk support and internet for the first dependency
+installation. The webcam stays off. The source ZIP downloads the ORL samples
+and both models. The full university ZIP already includes them.
+
+Check in twice. Try Unknown visitor, then False acceptance. Start a new
+lecture, check in the first face again and export the CSV. Each run has
+a separate log under output/walkthrough/.
+
+OPTIONAL CAMERA TEST
+
+WEBCAM_TEST.bat opens a local preview. Make sure only you are visible.
+Press Space to start or Esc to stop. The application checks that you are
+unknown against one public reference, creates a temporary enrollment from
+five frames, then checks recognition and duplicate blocking. No photos or
+templates are saved. The temporary CSV is removed when the test ends.
+Close other camera apps if the preview does not open. For an offline test,
+run python scripts/webcam_test.py --self-test using public samples.
 
 GET STARTED
 
@@ -14,13 +45,14 @@ Use Python 3.10, 3.11 or 3.12. Open a terminal in this project folder.
     python -m venv .venv
     .venv\Scripts\activate
     python -m pip install -r requirements.txt
+    python scripts/download_assets.py
     python scripts/run_public_demo.py
 
 On macOS or Linux, activate with: source .venv/bin/activate
 On Windows, setup.bat creates the local environment and installs dependencies;
 run_demo.bat uses that environment and will call setup if it is missing.
 
-The delivered package includes model files, public sample data, copied upstream
+The full university ZIP includes model files, public sample data, copied upstream
 examples and source details. scripts/download_assets.py can restore the public
 assets if needed; consult its --help and ASSET_SOURCES.json. Public data is used
 for an educational demonstration, not as evidence of classroom performance.
@@ -47,6 +79,34 @@ The supplied run at the fixed OpenCV example threshold of 0.363 identified
 falsely accepted the other 5. These small public-image results do not establish
 classroom attendance accuracy. The report gives the full scope and limitations.
 
+To compare 1, 3 and 5 enrollment images at the same threshold, run:
+
+    python scripts/compare_templates.py
+
+See output/comparison for the summary and all 750 query decisions. Both
+networks are pretrained. Enrollment changes the gallery without training.
+
+EXTERNAL EVALUATION WITH LABELED FACES IN THE WILD
+
+    python scripts/evaluate_lfw.py
+
+Use the gallery in the full ZIP or run scripts/run_public_demo.py first.
+This step downloads about 243 MB on the first run and processes 13,233 images.
+It tests 6,000 face pairs and checks 5,749 external photos against the original
+30 ORL identities. No LFW photos enter enrollment or the attendance log.
+Results, coverage and per-attempt decisions are in output/lfw/.
+
+If a download fails, put both original files in data/lfw_cache/ and rerun.
+The filenames and links are
+
+    lfw-funneled.tgz  https://ndownloader.figshare.com/files/5976015
+    pairs.txt         https://ndownloader.figshare.com/files/5976006
+
+The application checks both SHA-256 hashes before use. The archive is
+read in memory. No LFW images or embeddings are included in the project ZIP.
+
+AUTOMATED CHECKS
+
 To rerun the 20 automated checks without opening a physical camera:
 
     python scripts/run_checks.py
@@ -64,7 +124,7 @@ Capture images only from participants who have agreed to this project. No
 private student photos were supplied or collected while preparing the package.
 The following command opens a camera only when you run it:
 
-    python -m attendance capture --id 241016809 --name "Malek Osama Mohammed" --count 15 --split enrollment
+    python -m attendance capture --id demo01 --name "Demo Student" --count 15 --split enrollment
 
 Press SPACE to save each image. Press q or Escape to quit. Only frames with one
 usable face are saved. Change head angle and expression slightly between
@@ -78,7 +138,7 @@ Enrollment, validation and test images should remain separate.
 
 BUILD OR UPDATE A PRIVATE GALLERY
 
-    python -m attendance enroll --id 241016809 --name "Malek Osama Mohammed" --images data/private/241016809/enrollment
+    python -m attendance enroll --id demo01 --name "Demo Student" --images data/private/demo01/enrollment
 
 Repeat capture and enroll with each student's own name and ID. Enrollment saves
 a normalized mean feature vector in data/private/gallery.json. Enrolling an

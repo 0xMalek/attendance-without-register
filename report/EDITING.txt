@@ -5,20 +5,21 @@ plain-text companion for review; it is not the input to the PDF generator.
 
 Keep the source folder structure together. The builder reads the supplied
 report/assets images, ASSET_SOURCES.json and the existing evaluation JSON files
-under output/demo. It does not open a camera, download data or rerun evaluation.
+under output/demo, output/comparison and output/lfw. It does not open a camera,
+download data or rerun evaluation.
 The smaller report-source ZIP needs no application models or raw photographs.
 
-TO FILL THE REQUESTED PLACEHOLDERS
+COLLECTION DATES
 
-Open report/build_report.py in a text editor. Near the top, change:
+Once the three sessions are scheduled, update the dates in report/build_report.py.
 
-    REPO_URL = '[INSERT REPO URL]'
     COLLECTION_DATES = ['[DATE]', '[DATE]', '[DATE]']
 
 The three dates are enrollment, validation and final-test collection sessions.
-Each timeline row retains Areej Mohamed as the responsible member. A real HTTP
-or HTTPS repository URL becomes clickable after rebuilding; the placeholder is
-deliberately not linked.
+Each timeline row lists Areej Mohamed as the responsible member. REPO_URL
+already points to the public GitHub repository on the cover and page 7.
+The submission boxes describe a prepared ZIP. Update that wording only
+after the archive has actually been submitted.
 
 TO REBUILD
 

@@ -1,0 +1,61 @@
+{
+  "dataset": "Labeled Faces in the Wild (funneled)",
+  "images": 13233,
+  "identities": 5749,
+  "detection": {
+    "ok": 11572,
+    "multiple_faces": 1661
+  },
+  "protocol": "Official pairs.txt pooled at a fixed threshold, without fold tuning. Only images with one detected face can be scored. Non-scorable cases are separate.",
+  "threshold": 0.363,
+  "detector_confidence": 0.8,
+  "verification": {
+    "total": 6000,
+    "scored": 4633,
+    "unavailable": 1367,
+    "true_matches": 2268,
+    "true_nonmatches": 2327,
+    "false_matches": 3,
+    "false_nonmatches": 35,
+    "unavailable_same": 697,
+    "unavailable_different": 670,
+    "coverage": 0.7721666666666667,
+    "accuracy_scored": 0.9917979710770559,
+    "correct_fraction_all": 0.7658333333333334,
+    "false_match_rate_scored": 0.0012875536480686696,
+    "false_nonmatch_rate_scored": 0.015197568389057751
+  },
+  "gallery_protocol": "First photo (_0001) per LFW identity against 30 enrolled ORL templates. LFW identities are assumed unenrolled. Separate from the ORL test. These images overlap the pairs experiment. No CSV attendance writes.",
+  "gallery_sha256": "7353c3a7e57323ff26c92d487bb506b392ef56c8e613f1cd50daf38a8f3a1555",
+  "external_probes": {
+    "total": 5749,
+    "scored": 5032,
+    "unavailable": 717,
+    "accepted": 17,
+    "rejected": 5015,
+    "coverage": 0.8752826578535398,
+    "acceptance_per_attempt": 0.0029570360062619585,
+    "acceptance_scored": 0.0033783783783783786,
+    "detection": {
+      "ok": 5032,
+      "multiple_faces": 717
+    }
+  },
+  "sources": {
+    "lfw-funneled.tgz": {
+      "url": "https://ndownloader.figshare.com/files/5976015",
+      "sha256": "b47c8422c8cded889dc5a13418c4bc2abbda121092b3533a83306f90d900100a",
+      "bytes": 243346528
+    },
+    "pairs.txt": {
+      "url": "https://ndownloader.figshare.com/files/5976006",
+      "sha256": "ea42330c62c92989f9d7c03237ed5d591365e89b3e649747777b70e692dc1592",
+      "bytes": 155335
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "opencv": "4.12.0",
+    "numpy": "2.2.6"
+  }
+}

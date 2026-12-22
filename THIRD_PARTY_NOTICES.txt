@@ -39,5 +39,20 @@ Their respective project licenses apply to the installed distributions.
 No claim is made that one license covers the entire collection of code,
 photographs, pretrained model files and dependencies.
 
-SHA-256 hashes, URLs and sizes are recorded in ASSET_SOURCES.json. There is
-no newly published team GitHub repository associated with this local package.
+5. Labeled Faces in the Wild (LFW), funneled images and evaluation pairs
+Gary B. Huang, Manu Ramesh, Tamara Berg and Erik Learned-Miller.
+Labeled Faces in the Wild: A Database for Studying Face Recognition in
+Unconstrained Environments. UMass Amherst, Technical Report 07-49, 2007.
+Data access and protocol
+https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_lfw_pairs.html
+Archives mirrored for scikit-learn
+https://ndownloader.figshare.com/files/5976015
+https://ndownloader.figshare.com/files/5976006
+Digest reference
+https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/datasets/_lfw.py
+The local downloader verifies the original files before evaluation. The
+project ZIP contains numerical evidence only for LFW. No license over the
+photos is granted by this software.
+
+The original project assets are listed in ASSET_SOURCES.json. The LFW URLs,
+hashes and file sizes are stored separately in output/lfw/metrics.json.

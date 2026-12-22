@@ -1,6 +1,6 @@
 COMPUTER VISION / PROJECT 03
 
-07 NOVEMBER 2026
+FINAL MODEL REPORT
 
 Attendance
 
@@ -8,19 +8,19 @@ without a
 
 register
 
-A face recognition attendance prototype
-with a complete public dataset, reproducible
-Python code and measured test results.
+Face recognition for classroom attendance.
+Testing YuNet and SFace on AT&T/ORL
+and Labeled Faces in the Wild.
 
 IMPLEMENTATION / DATASET / EVIDENCE
 
 400
 
-original public images
+AT&T/ORL images
 
-30
+13,233
 
-enrolled demo identities
+LFW images
 
 20
 
@@ -30,27 +30,31 @@ THE PROJECT TEAM
 
 Yousuf Alqady
 
-241017109
+Face detection
 
 Areej Mohamed
 
-241014050
+Data and evaluation
 
 Malek Osama Mohammed
 
-241016809
+Recognition and logs
 
 Code submission
 
-GitHub repository: https://github.com/0xMalek/attendance-without-register
+Open in Google Colab
 
-A ZIP copy of the full project is also submitted.
+https://colab.research.google.com/drive/1xkvd_jYnZhg0HCoFt1dmtnMZSVOqxkaK
+
+Public GitHub repository  https://github.com/0xMalek/attendance-without-register
+
+The full project ZIP is prepared separately. GitHub provides the source and setup scripts.
 
 INSIDE
 
 Concept 02    Data 03    Algorithms 04    Results 05-06
 
-Code 07    Classroom plan and references 08
+Code 07    LFW results, classroom plan and references 08
 
 ATTENDANCE WITHOUT A REGISTER
 
@@ -58,11 +62,11 @@ PROJECT 03 / COMPUTER VISION
 
 01 + 02 / THE IDEA AND THE TEAM
 
-Paper registers are slow to complete. They also allow proxy attendance when someone signs for another student.
+Paper registers are slow to complete and take time away from teaching. They also allow proxy attendance when one student signs for another.
 
 A practical attendance workflow
 
-One student approaches the camera; a confirmed match saves one session record.
+The camera checks one student at a time. A confirmed match creates one attendance record for the lecture.
 
 IMPLEMENTATION AND DATASET REPORT
 
@@ -100,38 +104,35 @@ Save one check-in for the student and session.
 
 Team responsibilities
 
-Student and ID | Primary contribution | Review deliverable
+Team member | Primary contribution | Review deliverable
 
-Yousuf Alqady
-241017109 | Webcam input, YuNet detection and face alignment. | Detection interface and camera behavior.
+Yousuf Alqady | Webcam input, YuNet detection and face alignment. | Detection interface and camera behavior.
 
-Areej Mohamed
-241014050 | Data collection, labeling, evaluation and report preparation. | Dataset manifest and measured results.
+Areej Mohamed | Data collection, labeling, evaluation and report preparation. | Dataset manifest and measured results.
 
-Malek Osama Mohammed
-241016809 | SFace matching, enrollment storage, CSV logging and integration. | End-to-end pipeline and attendance export.
+Malek Osama Mohammed | SFace matching, enrollment storage, CSV logging and integration. | End-to-end pipeline and attendance export.
 
 All three members review the code, debug the prototype and contribute to the final demonstration.
 
 What the prototype does
 
-Functional behavior
-Capture and enroll faces; recognize from a webcam or still image; label low-scoring matches Unknown; export attendance to CSV; prevent repeated entries for the same student and session.
+Recognition and logging
+The prototype accepts webcam frames or still images. It labels low-scoring faces Unknown and prevents duplicate CSV entries for the same student and session.
 
-Operating boundary
-One face at a time, one local log writer, a laptop and a webcam. Session IDs distinguish lectures. Student IDs remain text so leading zeros are preserved.
+Operating conditions
+A laptop and webcam handle one face at a time. One process writes the local log. Session IDs distinguish lectures, and student IDs retain leading zeros.
 
-Limitation: no liveness or anti-spoofing is implemented, so a photograph could fool the system.
+A photograph could fool the system. The prototype has no liveness detection or anti-spoofing checks.
 
 ATTENDANCE WITHOUT A REGISTER
 
 PROJECT 03 / COMPUTER VISION
 
-03 / THE DATASET
+03 / THE DATASETS
 
-Real photographs and a clear split
+Two datasets, two different roles
 
-The complete AT&T Database of Faces, formerly ORL, is included: 40 subjects with 10 original grayscale photographs each. Credit: AT&T Laboratories Cambridge [1].
+We use the AT&T Database of Faces (ORL) for enrollment and attendance tests [1]. Labeled Faces in the Wild (LFW) supplies a separate set of faces for verification and gallery searches [5].
 
 IMPLEMENTATION AND DATASET REPORT
 
@@ -153,6 +154,10 @@ anonymous subjects
 
 pixels per image
 
+Download ORL ZIP
+
+https://www.cl.cam.ac.uk/research/dtg/attarchive/pub/data/att_faces.zip
+
 Purpose | Subjects | Image numbers | Count
 
 Enrollment gallery | s1 to s30 | 1 to 5 | 150
@@ -169,9 +174,13 @@ Unknown final test | s36 to s40 | 1 to 10 | 50
 
 Original AT&T/ORL photographs with public subject labels, not university identities.
 
-Protocol. Images are disjoint by file; only s1-s30 enter the gallery. Unknown validation and test identities are different people. This project-defined split has no capture-session labels.
+External evaluation. LFW contains 13,233 photos of 5,749 people. No LFW image enters the ORL gallery. See page 8 for results. Download LFW images   /   Download 6,000 pairs
 
-Data plan. AT&T/ORL is used now for evaluation. We will collect student data in 3 separate sessions: 10 enrolled students x 15 enrollment + 10 x 5 validation + 10 x 10 test + 3 unknown volunteers x 10 = 330 images. Written consent is required; images stay locally in data/private/, are not published and are deletable on request. The collection timeline is on page 8.
+https://ndownloader.figshare.com/files/5976015
+
+https://ndownloader.figshare.com/files/5976006
+
+Our class. With written consent, we will collect 330 images in three sessions. Ten students will each provide 15 enrollment, 5 validation and 10 test photos. Three unenrolled volunteers will each provide 10 test photos. We will store photos locally in data/private/, never publish them and delete them on request.
 
 ATTENDANCE WITHOUT A REGISTER
 
@@ -181,7 +190,7 @@ PROJECT 03 / COMPUTER VISION
 
 From pixels to attendance
 
-Pretrained YuNet and SFace models provide the vision components. The Python application adds enrollment, identity matching, confirmation and persistent attendance logging [2-4].
+YuNet locates a face and five landmarks. SFace converts the aligned face into a vector that the application compares with enrolled students’ face templates [2-4].
 
 IMPLEMENTATION AND DATASET REPORT
 
@@ -191,7 +200,7 @@ IMPLEMENTATION AND DATASET REPORT
 ======================================================================
 
 
-We chose the lightweight YuNet + SFace pipeline for CPU-only operation, pretrained models and open licenses (MIT / Apache 2.0). No model training is done.
+We chose YuNet (MIT) and SFace (Apache 2.0) because both are lightweight, pretrained, openly licensed and run on a CPU. Enrollment adds a template to the gallery. We perform no model training.
 
 01
 
@@ -235,7 +244,7 @@ The matching rule
 
 score = dot(normalize(query), normalize(template))
 
-A score below the threshold returns Unknown; otherwise the largest cosine score selects the identity. The 0.363 threshold is the OpenCV example default; we will tune it on our own validation set before the final classroom test.
+The highest cosine score selects the identity. If it falls below the threshold, the result is Unknown. We used the OpenCV SFace example’s default threshold of 0.363 [2]. We will tune it on our own validation set before the final classroom test.
 
 Frames with no face or multiple faces reset live confirmation. A change of identity also restarts the five-frame count. The CSV is checked before writing, so restarting the program does not create another entry for the same student and session.
 
@@ -243,7 +252,7 @@ Setting | Value | Meaning
 
 Detector confidence | 0.8 | Accept a face detection, before identity matching.
 
-Recognition threshold | 0.363 | Fixed OpenCV tutorial baseline; not classroom-tuned.
+Recognition threshold | 0.363 | Minimum cosine score for a match in the public test.
 
 Live confirmation | 5 frames | Consecutive recognition of the same identity.
 
@@ -255,9 +264,9 @@ PROJECT 03 / COMPUTER VISION
 
 04 / TEST RESULTS
 
-What the tests actually show
+Final model performance on ORL
 
-The final test contains 90 images of enrolled people and 50 images of unenrolled people. Both outcomes are reported separately at the fixed cosine threshold of 0.363.
+With five enrollment photos per person and a fixed threshold of 0.363, the system made 135 correct decisions in 140 tests (96.43%). All five errors were false accepts.
 
 IMPLEMENTATION AND DATASET REPORT
 
@@ -271,13 +280,13 @@ Enrolled faces identified correctly
 
 90/90
 
-90 correct identities / 0 wrong identities / 0 rejected
+100% identification rate. No enrolled face was rejected or assigned to another student.
 
 Unknown faces correctly rejected
 
 45/50
 
-45 rejected / 5 falsely accepted as an enrolled identity
+90% rejection rate. The system accepted 5 of 50 unknown images, a 10% false acceptance rate.
 
 Validation and final test
 
@@ -309,17 +318,17 @@ Simulated camera logic
 
 Confirmation resets, identity changes and camera cleanup.
 
-Timing: mean 15.4 ms per still image across 250 images on the tested CPU. This covers detection, alignment, embedding and matching; it is not a live webcam FPS measurement. Evidence: output/demo/metrics.json and test_results.txt.
+Inference averaged 15.4 ms per still image across 250 validation and test queries on the reference CPU. This covers detection, alignment, embedding and matching. The original measurements and test logs are in output/demo/.
 
 ATTENDANCE WITHOUT A REGISTER
 
 PROJECT 03 / COMPUTER VISION
 
-04 / DECISION EXAMPLES
+04 / EXPERIMENTS AND ERRORS
 
-Correct matches and real errors
+How many photos per person?
 
-These held-out public images show why enrolled-person identification and unknown-face rejection must be assessed separately. All decisions below come from predictions.csv.
+We compared templates built from the first one, three or five photos per person. The networks, 30 identities, query images and 0.363 threshold stayed fixed. All three identified 60/60 known and rejected 50/50 unknown validation images.
 
 IMPLEMENTATION AND DATASET REPORT
 
@@ -329,13 +338,23 @@ IMPLEMENTATION AND DATASET REPORT
 ======================================================================
 
 
-The false acceptance score is 0.372814, just above the 0.363 threshold. That query is actually public_s37, who is not enrolled, but the application returns public_s28. A consistent false match can still pass five-frame confirmation; duplicate prevention does not correct an identity error.
+Photos per person | Known correct | Unknown rejected | False accepts | Overall correct
+
+1 | 90/90 | 50/50 | 0/50 | 100.00%
+
+3 | 90/90 | 49/50 | 1/50 | 99.29%
+
+5   /   final | 90/90 | 45/50 | 5/50 | 96.43%
+
+One photo performed best on this test. We kept the original five-photo design because validation tied and changing it after seeing the test results would bias the evaluation. Only five unknown people were tested. Three of the five errors involved the same person.
+
+Decisions with five enrollment photos
+
+The system assigned public_s37 to public_s28 at 0.372814, just above 0.363. Requiring five matching frames can still admit a persistent error. Blocking duplicate entries cannot correct a wrong identity.
 
 Final-test similarity scores
 
-The chart describes the final-test scores at the existing default threshold. It is not a threshold-tuning result. The public split is small and tightly cropped, and it provides no estimate of classroom attendance performance.
-
-Image credit: AT&T Laboratories Cambridge. Cosine similarity ranges from -1 to 1; this plot shows the positive-score region observed in the test.
+Images courtesy of AT&T Laboratories Cambridge. Per-image comparison results are in output/comparison/predictions.csv.
 
 ATTENDANCE WITHOUT A REGISTER
 
@@ -343,9 +362,9 @@ PROJECT 03 / COMPUTER VISION
 
 05 / CODE AND REPRODUCIBILITY
 
-A package you can inspect and run
+The Python attendance package
 
-Our team wrote the attendance package (vision.py, storage.py and __main__.py) and the project scripts. OpenCV Zoo YuNet/SFace demo files are vendored with their licenses.
+Our team wrote vision.py, storage.py and __main__.py in the attendance package, along with the project scripts. We vendored the OpenCV Zoo YuNet and SFace demos with their original licenses.
 
 IMPLEMENTATION AND DATASET REPORT
 
@@ -357,9 +376,13 @@ IMPLEMENTATION AND DATASET REPORT
 
 Code submission
 
-GitHub repository: https://github.com/0xMalek/attendance-without-register
+Open in Google Colab
 
-A ZIP copy of the full project is also submitted.
+https://colab.research.google.com/drive/1xkvd_jYnZhg0HCoFt1dmtnMZSVOqxkaK
+
+Public GitHub repository  https://github.com/0xMalek/attendance-without-register
+
+The full project ZIP is prepared separately. GitHub provides the source and setup scripts.
 
 File or folder | Role in the project
 
@@ -371,27 +394,33 @@ attendance/__main__.py | Capture, enroll, image-check and live attendance comman
 
 scripts/run_public_demo.py | Rebuild the public gallery and reproduce metrics and the CSV replay.
 
-scripts/run_checks.py | Run the 20 checks without accessing a physical camera.
+scripts/compare_templates.py | Compare one, three and five enrollment photos on the same queries.
 
-scripts/download_assets.py | Restore upstream files, models and data; verify recorded SHA-256 hashes.
+scripts/evaluate_lfw.py | Verify LFW pairs and search the ORL gallery with external photos.
+
+scripts/run_checks.py | Run the 20 checks without accessing a physical camera.
 
 Repository structure
 
-attendance_project/
+attendance-without-register/
 
-|-- attendance/        # team package
+|-- attendance/          Python package
 
-|-- scripts/           # team scripts
+|-- scripts/             Setup and evaluation
 
-|-- data/              # public + private
+|-- tests/               Automated checks
 
-|-- models/            # ONNX models
+|-- data/public_samples/ Public manifest
 
-|-- vendor/opencv_zoo/  # licensed demos
+|-- models/              Model instructions
 
-`-- report/            # PDF and source
+|-- output/demo/         Evaluation results
 
-Vendored models
+|-- vendor/opencv_zoo/   Licensed demos
+
++-- report/              Report source
+
+Pretrained models
 
 face_detection_yunet_2023mar.onnx
 
@@ -403,23 +432,27 @@ Pinned OpenCV Zoo revision
 
 YuNet: MIT. SFace: Apache 2.0. ASSET_SOURCES.json preserves source URLs, sizes and SHA-256 hashes for 13 upstream assets.
 
-Reproduce the public demonstration
+Run the notebook or the desktop application
 
-setup.bat
+Google Colab. Open the link below or upload the included .ipynb file. Choose Runtime > Run all on a CPU. In section 5, select a public photo and try a second check-in to see how the CSV handles duplicates.
+
+https://colab.research.google.com/drive/1xkvd_jYnZhg0HCoFt1dmtnMZSVOqxkaK
+
+OPEN_DEMO.bat
 
 run_demo.bat
 
-Run setup once on Windows, then the demo. Model and data files are already included; setup downloads only Python dependencies into .venv. Results appear under output/demo/.
+Windows. OPEN_DEMO.bat sets up the models and ORL data. Run run_demo.bat to repeat the test. Colab section 6 or scripts/evaluate_lfw.py downloads LFW separately (243 MB). See README.txt for setup.
 
 ATTENDANCE WITHOUT A REGISTER
 
 PROJECT 03 / COMPUTER VISION
 
-03 + 05 / CLASSROOM PLAN AND SOURCES
+03 + 04 / EXTERNAL EVALUATION AND CLASSROOM PLAN
 
-From public demo to our class
+Testing faces outside the gallery
 
-We use AT&T/ORL for the current evaluation. We will collect student photos for our class in three separate sessions using the schedule below.
+At 0.363, we tested 6,000 LFW pairs and searched the 30-person AT&T/ORL gallery with the first photo of each LFW identity. Every unscored attempt involved multiple detected faces.
 
 IMPLEMENTATION AND DATASET REPORT
 
@@ -429,27 +462,31 @@ IMPLEMENTATION AND DATASET REPORT
 ======================================================================
 
 
+LFW experiment | Attempts | Scored | No score | Result among scored cases
+
+Pair verification | 6,000 | 4,633 | 1,367 | 4,595 correct (99.18%)
+
+Gallery search | 5,749 | 5,032 | 717 | 17 accepted (0.34%)
+
+Pair verification. The system matched 3 pairs of different people and missed 35 pairs of the same person. It scored 77.22% of all pairs. Counting unscored pairs as failures gives 76.58% correct overall. We used the threshold OpenCV reports for LFW [2] across all ten folds.
+
+Gallery search. Assuming all LFW people are unenrolled, 17 of 5,749 attempts (0.30%) produced potential false check-ins. The system rejected 5,015 photos. Unscored images do not count as rejections. The two experiments reuse photos and measure different tasks.
+
 Student data collection timeline
+
+We will collect student photos for our class in three sessions. No volunteer session or live webcam test has taken place.
 
 Session | Collection target | Images | Date | Responsible
 
-1 Enrollment | 10 enrolled students x 15 | 150 | [DATE] | Areej Mohamed
+1 Enrollment | 10 enrolled students × 15 | 150 | [DATE] | Areej Mohamed
 
-2 Validation | 10 enrolled students x 5 | 50 | [DATE] | Areej Mohamed
+2 Validation | 10 enrolled students × 5 | 50 | [DATE] | Areej Mohamed
 
-3 Final test | 10 enrolled students x 10 + 3 unknown volunteers x 10 | 130 | [DATE] | Areej Mohamed
+3 Final test | 10 enrolled students × 10
+3 unknown volunteers × 10 | 100
+30 | [DATE] | Areej Mohamed
 
-Total target: 330 images, not yet collected. We will obtain written consent. Student images will be stored locally in data/private/, never published and deletable on request.
-
-Capture, enroll and run
-
-python -m attendance capture --id 241016809 --name "Malek Osama Mohammed" --count 15
-
-python -m attendance enroll --id 241016809 --name "Malek Osama Mohammed" --images data/private/241016809/enrollment
-
-python -m attendance run --session CV-lecture-01
-
-Activate the project environment first. SPACE saves a capture; q quits. Repeat with each student's name and ID. README.txt documents the validation/test capture options and all command arguments.
+330 images planned. We will obtain written consent before capture and store student photos locally in data/private/. Photos will remain private, unpublished and deletable on request.
 
 References and attribution
 
@@ -468,6 +505,10 @@ https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
 [4] OpenCV Zoo. SFace source, model and license.
 
 https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface
+
+[5] Huang et al. Labeled Faces in the Wild. UMass Amherst. Pair protocol and data access via scikit-learn.
+
+https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_lfw_pairs.html
 
 Source notices and dataset terms are preserved in THIRD_PARTY_NOTICES.txt.
 

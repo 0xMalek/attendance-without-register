@@ -1,0 +1,7 @@
+shots,split,threshold,known_total,known_correct,known_wrong_identity,known_rejected,known_identification_rate,unknown_total,unknown_false_accepts,unknown_rejected,unknown_false_accept_rate,unknown_detection_failures,detection_failures,unknown_rejection_rate,overall_accuracy
+1,validation,0.363,60,60,0,0,1.0,50,0,50,0.0,0,0,1.0,1.0
+1,test,0.363,90,90,0,0,1.0,50,0,50,0.0,0,0,1.0,1.0
+3,validation,0.363,60,60,0,0,1.0,50,0,50,0.0,0,0,1.0,1.0
+3,test,0.363,90,90,0,0,1.0,50,1,49,0.02,0,0,0.98,0.9928571428571429
+5,validation,0.363,60,60,0,0,1.0,50,0,50,0.0,0,0,1.0,1.0
+5,test,0.363,90,90,0,0,1.0,50,5,45,0.1,0,0,0.9,0.9642857142857143

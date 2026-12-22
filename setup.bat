@@ -15,5 +15,7 @@ if not exist ".venv\Scripts\python.exe" (
 )
 ".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -r requirements.txt
 if errorlevel 1 exit /b 1
-echo Setup complete. Run run_demo.bat to evaluate the supplied public dataset.
+".venv\Scripts\python.exe" -B scripts\download_assets.py
+if errorlevel 1 exit /b 1
+echo Setup complete. Run OPEN_DEMO.bat for the interactive demonstration.
 endlocal

@@ -1,19 +1,40 @@
 # Attendance without a register
 
-University Computer Vision Project 03: a local face-recognition attendance prototype using **YuNet**, **SFace**, and Python. The team developed the attendance package and project scripts. Official OpenCV Zoo demo files are vendored with their licenses.
+A classroom attendance prototype built for Computer Vision Project 03. YuNet detects a face, SFace matches it against enrolled templates, and the application writes one CSV row per student and lecture.
 
-[Read the eight-page project report](report/Attendance_Without_a_Register_Project_Report.pdf) · [Detailed commands](README.txt) · [Editable report source](report/build_report.py)
+[Open in Colab](https://colab.research.google.com/drive/1xkvd_jYnZhg0HCoFt1dmtnMZSVOqxkaK) · [Notebook file](Attendance_Without_a_Register.ipynb) · [Eight-page report](report/Attendance_Without_a_Register_Project_Report.pdf) · [Download source ZIP](https://github.com/0xMalek/attendance-without-register/archive/refs/heads/main.zip) · [Command reference](README.txt)
+
+## Run in Colab
+
+Choose **Runtime → Run all** on a CPU. If Colab disables batch execution in the shared view, use **File → Save a copy in Drive** and run the copy, or step through each cell with **Shift+Enter**. The notebook contains the Python source and fetches the public assets. Section 5 demonstrates check-in, duplicate prevention and mistakes. Section 6 runs the larger LFW evaluation. Section 7 runs the tests and exports evidence.
+
+## Public datasets
+
+- **AT&T/ORL** · [Dataset description](https://www.cl.cam.ac.uk/research/dtg/attarchive/facedatabase.html) · [400 images](https://www.cl.cam.ac.uk/research/dtg/attarchive/pub/data/att_faces.zip) · [Evaluation split](data/public_samples/manifest.csv)
+- **Labeled Faces in the Wild** · [Verification protocol](https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_lfw_pairs.html) · [13,233 images](https://ndownloader.figshare.com/files/5976015) · [6,000 pairs](https://ndownloader.figshare.com/files/5976006)
 
 ## Team
 
-| Member | Student ID | Role |
-| --- | --- | --- |
-| Malek Osama Mohammed | 241016809 | Face recognition, enrollment storage, CSV logging and integration |
-| Yousuf Alqady | 241017109 | Webcam input, face detection and alignment |
-| Areej Mohamed | 241014050 | Dataset collection and labeling, evaluation and documentation |
+| Member | Responsibility |
+| --- | --- |
+| Malek Osama Mohammed | Recognition, enrollment storage, CSV logging and integration |
+| Yousuf Alqady | Webcam input, detection and face alignment |
+| Areej Mohamed | Dataset collection and labeling, evaluation and documentation |
 
+The team wrote the attendance package (`vision.py`, `storage.py` and `__main__.py`) and the project scripts. The OpenCV Zoo demo files under `vendor/` retain their original licenses.
 
 ## Run the public demonstration
+
+On Windows, extract the ZIP and double-click **OPEN_DEMO.bat**. Use Python 3.10–3.12 with Tk support. The first launch installs dependencies. The GitHub source ZIP downloads the pretrained models and ORL samples during setup. The full university ZIP includes both. This demonstration uses still images and leaves the camera off.
+
+1. Click **Check in** twice for an enrolled face. Only the first attempt adds a row.
+2. Select **Unknown visitor** and click **Check in**. The CSV stays unchanged.
+3. Select **False acceptance** to see how a score just above the threshold creates an incorrect record.
+4. Choose **New lecture**, return to the first face and check in again. **Export CSV** saves the demo log.
+
+Each launch uses a new log in `output/walkthrough/`. The original evaluation evidence stays untouched.
+
+## Reproduce the experiments
 
 Use Python **3.10, 3.11 or 3.12**. From the project folder on Windows:
 
@@ -23,18 +44,19 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 python scripts/download_assets.py
 python scripts/run_public_demo.py
+python scripts/compare_templates.py
 python scripts/run_checks.py
 ```
 
 On macOS/Linux, activate the environment with `source .venv/bin/activate`.
 
-The GitHub source checkout uses `download_assets.py` to obtain the two pretrained ONNX models and the complete 400-image AT&T/ORL dataset. Their original source URLs, pinned OpenCV Zoo revision and SHA-256 hashes are recorded in [ASSET_SOURCES.json](ASSET_SOURCES.json). Large model files and individual photographs are not required in Git history. The [full project ZIP on the releases page](https://github.com/0xMalek/attendance-without-register/releases) also contains these downloaded assets.
+The GitHub checkout needs `download_assets.py` to retrieve both pretrained ONNX models and the 400 AT&T/ORL images. The full project ZIP already includes those files, so that step is optional for the ZIP. [ASSET_SOURCES.json](ASSET_SOURCES.json) records the source URLs, pinned OpenCV Zoo revision and SHA-256 hashes.
 
 The public demonstration runs offline after setup and **does not open a camera**. It builds a gallery for 30 enrolled public subjects, evaluates separate images and writes results to `output/demo/`. Public subjects have anonymous demonstration IDs; they are not the project team or university students.
 
 ## Measured results
 
-These are the existing results from the supplied small public-image evaluation, not a classroom validation.
+The five-photo configuration handled **135 of 140** held-out ORL images correctly (96.43%). Classroom performance remains untested.
 
 | Measure | Result |
 | --- | --- |
@@ -47,11 +69,44 @@ These are the existing results from the supplied small public-image evaluation, 
 
 Evidence: [metrics](output/demo/metrics.json), [per-image predictions](output/demo/predictions.csv), and [test log](output/demo/test_results.txt). Processing time is not live webcam FPS. Simulated camera behavior was checked; a physical camera trial has not been conducted.
 
+## Enrollment experiment
+
+Both networks are pretrained. We varied only the number of enrollment photos per identity. All three configurations identified 60/60 and rejected 50/50 on validation.
+
+| Photos per person | Known correct | Unknown rejected | False accepts | Test accuracy |
+|---:|---:|---:|---:|---:|
+| 1 | 90/90 | 50/50 | 0/50 | 100.00% |
+| 3 | 90/90 | 49/50 | 1/50 | 99.29% |
+| 5 (original final setting) | 90/90 | 45/50 | 5/50 | 96.43% |
+
+One photo performed best on these five unknown test people. We kept the original five-photo configuration to avoid selecting a model on the test set. See the [comparison table](output/comparison/metrics.csv) and [per-image decisions](output/comparison/predictions.csv).
+
+## External evaluation with LFW
+
+Run `python scripts/evaluate_lfw.py` from the project root after setting up the environment. It uses the public gallery in `output/demo/gallery.json` from the ZIP or a previous public demo run. It downloads the 243 MB funneled archive and the pair list on first use. Verified copies in `data/lfw_cache/` are reused. The Windows walkthrough and the ORL evaluation still work without LFW.
+
+- **Verification** compares two photos at a time. We pool the ten folds of the standard pair list with the same 0.363 threshold throughout. The OpenCV example already reports this threshold on LFW, so this is a reproduction at a fixed threshold. No fold is used to tune the system.
+- **Gallery search** takes photo 0001 from each of 5,749 LFW identities. We assume these identities are outside the anonymous ORL gallery and search its 30 templates. No LFW face is enrolled. An accepted query is a potential false check-in under this assumption.
+- **Coverage** counts the attempts with a score. We report missing and multiple faces separately. No unscored case counts as a correct rejection. The experiments reuse photos and their results should stay separate.
+
+| LFW check | Attempts | Scored | Multiple faces | Result |
+|---|---:|---:|---:|---|
+| Verification | 6,000 | 4,633 | 1,367 | 4,595 correct among scored pairs (99.18%) |
+| Search against ORL | 5,749 | 5,032 | 717 | 5,015 rejected and 17 accepted (0.34% of scored photos) |
+
+Verification produced three false matches and 35 false non-matches. Counting unscored pairs as failures gives 76.58% correct overall. The external search accepted 0.30% of all attempts. It did not write attendance records.
+
+See [metrics and hashes](output/lfw/metrics.json), [fold results](output/lfw/fold_metrics.csv), [pair decisions](output/lfw/pair_decisions.csv) and [gallery decisions](output/lfw/probe_decisions.csv). Pair numbers follow the source order. Probe numbers follow sorted LFW paths ending in _0001.jpg. The LFW outputs contain no names, photos or face vectors.
+
+## Optional webcam walkthrough
+
+**WEBCAM_TEST.bat** opens a local preview. With only yourself in view, press **Space** to begin or **Esc** to stop. The test checks for rejection against one public reference, enrolls five frames in memory, and checks for a match and a blocked duplicate. It saves no images or templates. It deletes the temporary CSV on exit. To rehearse with ORL images and no camera, run `python scripts/webcam_test.py --self-test`.
+
 ## Collect student images and run attendance
 
 ```console
-python -m attendance capture --id 241016809 --name "Malek Osama Mohammed" --count 15
-python -m attendance enroll --id 241016809 --name "Malek Osama Mohammed" --images data/private/241016809/enrollment
+python -m attendance capture --id demo01 --name "Demo Student" --count 15
+python -m attendance enroll --id demo01 --name "Demo Student" --images data/private/demo01/enrollment
 python -m attendance run --session CV-lecture-01
 ```
 
@@ -71,7 +126,7 @@ vendor/opencv_zoo/      Licensed official demo files and helper modules
 report/                 PDF, editable text, layout source and figures
 ```
 
-See [report editing instructions](report/EDITING.txt) to update the report's repository URL or collection dates and rebuild its PDF.
+See the [report editing instructions](report/EDITING.txt) to update the collection dates and rebuild the PDF from the [editable source](report/build_report.py).
 
 ## Attribution
 

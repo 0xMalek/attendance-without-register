@@ -3,8 +3,10 @@ __pycache__/
 .venv/
 .deps/
 data/private/
+data/lfw_cache/
 output/attendance.csv
 output/private/
+output/walkthrough/
 *.log
 models/*.onnx
 data/public_samples/orl/
