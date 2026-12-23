@@ -9,6 +9,11 @@ program restart. A different lecture should use a different session ID.
 
 GOOGLE COLAB
 
+The notebook contains the outputs of all 30 code cells from Google Colab.
+All 20 checks passed. The matching results archive is
+output/colab/Attendance_Class_Colab_Results.zip.
+The original local CPU averaged 15.4 ms per image. Colab averaged 38.5 ms.
+
 Open Attendance_Without_a_Register.ipynb in Colab and choose Runtime > Run all.
 Section 5 demonstrates check-in and duplicate prevention with public photos.
 The notebook downloads a pinned copy of the project and the public assets.
@@ -24,7 +29,7 @@ Use Python 3.12 in a virtual environment and run these commands in the project f
     python Attendance_Without_a_Register_Class.py
 
 Close each plot to continue. The notebook and script both export
-Attendance_Class_Results.zip. LFW downloads about 243 MB on first use.
+Attendance_Class_Results.zip. LFW downloads about 243 MB if missing.
 
 LIVE WALKTHROUGH ON WINDOWS
 
@@ -104,7 +109,7 @@ EXTERNAL EVALUATION WITH LABELED FACES IN THE WILD
     python scripts/evaluate_lfw.py
 
 Use the gallery in the full ZIP or run scripts/run_public_demo.py first.
-This step downloads about 243 MB on the first run and processes 13,233 images.
+This step processes 13,233 photos and downloads about 243 MB if needed.
 It tests 6,000 face pairs and checks 5,749 external photos against the original
 30 ORL identities. No LFW photos enter enrollment or the attendance log.
 Results, coverage and per-attempt decisions are in output/lfw/.
@@ -116,7 +121,7 @@ The filenames and links are
     pairs.txt         https://ndownloader.figshare.com/files/5976006
 
 The application checks both SHA-256 hashes before use. The archive is
-read in memory. No LFW images or embeddings are included in the project ZIP.
+read in memory. No LFW embeddings are saved.
 
 AUTOMATED CHECKS
 

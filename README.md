@@ -4,6 +4,12 @@ A classroom attendance prototype built for Computer Vision Project 03. YuNet det
 
 [Open in Colab](https://colab.research.google.com/drive/1xkvd_jYnZhg0HCoFt1dmtnMZSVOqxkaK) · [Notebook](Attendance_Without_a_Register.ipynb) · [Python version](Attendance_Without_a_Register_Class.py) · [Eight-page report](report/Attendance_Without_a_Register_Project_Report.pdf) · [Download source ZIP](https://github.com/0xMalek/attendance-without-register/archive/refs/heads/main.zip) · [Command reference](README.txt)
 
+## Executed notebook
+
+All 30 code cells ran on a Google Colab CPU. All 20 checks passed, and the notebook and desktop application agreed on all 140 ORL test images. [Download the Colab results](output/colab/Attendance_Class_Colab_Results.zip) for the predictions, attendance log, comparison table, LFW decisions and test output.
+
+The report records 15.4 ms per image on the original local CPU. The Colab run averaged 38.5 ms over the same 250 validation and test images.
+
 ## Run in Colab
 
 Choose **Runtime → Run all** on a CPU. If Colab disables batch execution in the shared view, use **File → Save a copy in Drive** and run the copy, or step through each cell with **Shift+Enter**. The notebook shows the detection and matching steps directly. It downloads a [fixed version of the project](https://github.com/0xMalek/attendance-without-register/tree/073822baa3b8e3de2f8427d9d711e2a8651cb6eb) for the data split, CSV log and tests. Section 5 demonstrates check-in, duplicate prevention and mistakes. Section 6 runs the larger LFW evaluation. Section 7 runs the 20 checks and exports `Attendance_Class_Results.zip`.
@@ -17,7 +23,7 @@ python -m pip install -r requirements_class.txt
 python Attendance_Without_a_Register_Class.py
 ```
 
-Close each plot to continue. The first run downloads the project files, the two models and the public datasets when needed. LFW adds about 243 MB. The interactive desktop demo below runs without LFW.
+Close each plot to continue. The script reuses any bundled assets and downloads missing files. LFW adds about 243 MB when uncached. The interactive desktop demo below runs without LFW.
 
 ## Public datasets
 
@@ -98,7 +104,7 @@ One photo performed best on these five unknown test people. We kept the original
 
 ## External evaluation with LFW
 
-Run `python scripts/evaluate_lfw.py` from the project root after setting up the environment. It uses the public gallery in `output/demo/gallery.json` from the ZIP or a previous public demo run. It downloads the 243 MB funneled archive and the pair list on first use. Verified copies in `data/lfw_cache/` are reused. The Windows walkthrough and the ORL evaluation still work without LFW.
+Run `python scripts/evaluate_lfw.py` from the project root after setting up the environment. It uses the public gallery in `output/demo/gallery.json` from the ZIP or a previous public demo run. It reuses verified files in `data/lfw_cache/` or downloads the 243 MB funneled archive and the pair list. The Windows walkthrough and the ORL evaluation still work without LFW.
 
 - **Verification** compares two photos at a time. We pool the ten folds of the standard pair list with the same 0.363 threshold throughout. The OpenCV example already reports this threshold on LFW, so this is a reproduction at a fixed threshold. No fold is used to tune the system.
 - **Gallery search** takes photo 0001 from each of 5,749 LFW identities. We assume these identities are outside the anonymous ORL gallery and search its 30 templates. No LFW face is enrolled. An accepted query is a potential false check-in under this assumption.
