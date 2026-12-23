@@ -10,11 +10,21 @@ program restart. A different lecture should use a different session ID.
 GOOGLE COLAB
 
 Open Attendance_Without_a_Register.ipynb in Colab and choose Runtime > Run all.
-Section 5 uses the image command and a separate CSV for an interactive check-in.
-The notebook contains its own application source and downloads public assets.
+Section 5 demonstrates check-in and duplicate prevention with public photos.
+The notebook downloads a pinned copy of the project and the public assets.
 If Run all is unavailable, save a copy in Drive or use Shift+Enter per cell.
 https://colab.research.google.com/drive/1xkvd_jYnZhg0HCoFt1dmtnMZSVOqxkaK
 Section 6 runs LFW separately. See the external evaluation instructions below.
+
+PYTHON VERSION OF THE NOTEBOOK
+
+Use Python 3.12 in a virtual environment and run these commands in the project folder.
+
+    python -m pip install -r requirements_class.txt
+    python Attendance_Without_a_Register_Class.py
+
+Close each plot to continue. The notebook and script both export
+Attendance_Class_Results.zip. LFW downloads about 243 MB on first use.
 
 LIVE WALKTHROUGH ON WINDOWS
 
