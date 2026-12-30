@@ -9,8 +9,8 @@ without a
 register
 
 Face recognition for classroom attendance.
-Testing YuNet and SFace on AT&T/ORL
-and Labeled Faces in the Wild.
+We tested YuNet and SFace on 400 photos
+from the AT&T Database of Faces.
 
 IMPLEMENTATION / DATASET / EVIDENCE
 
@@ -18,9 +18,9 @@ IMPLEMENTATION / DATASET / EVIDENCE
 
 AT&T/ORL images
 
-13,233
+140
 
-LFW images
+held-out test images
 
 20
 
@@ -48,13 +48,13 @@ https://colab.research.google.com/drive/1xkvd_jYnZhg0HCoFt1dmtnMZSVOqxkaK
 
 Public GitHub repository  https://github.com/0xMalek/attendance-without-register
 
-The full project ZIP is prepared separately. GitHub provides the source and setup scripts.
+GitHub provides the source, setup instructions and results. The full project ZIP is separate.
 
 INSIDE
 
 Concept 02    Data 03    Algorithms 04    Results 05-06
 
-Code 07    LFW results, classroom plan and references 08
+Code 07    Attendance log, live demo and references 08
 
 ATTENDANCE WITHOUT A REGISTER
 
@@ -108,7 +108,7 @@ Team member | Primary contribution | Review deliverable
 
 Yousuf Alqady | Webcam input, YuNet detection and face alignment. | Detection interface and camera behavior.
 
-Areej Mohamed | Data collection, labeling, evaluation and report preparation. | Dataset manifest and measured results.
+Areej Mohamed | Public data preparation, labeling, evaluation and reporting. | Dataset manifest and measured results.
 
 Malek Osama Mohammed | SFace matching, enrollment storage, CSV logging and integration. | End-to-end pipeline and attendance export.
 
@@ -128,11 +128,11 @@ ATTENDANCE WITHOUT A REGISTER
 
 PROJECT 03 / COMPUTER VISION
 
-03 / THE DATASETS
+03 / THE DATASET
 
-Two datasets, two different roles
+The AT&T Database of Faces
 
-We use the AT&T Database of Faces (ORL) for enrollment and attendance tests [1]. Labeled Faces in the Wild (LFW) supplies a separate set of faces for verification and gallery searches [5].
+We used the public AT&T Database of Faces, also known as ORL [1]. Each of the 40 people has ten grayscale photos. We enrolled 30 people and kept ten outside the gallery.
 
 IMPLEMENTATION AND DATASET REPORT
 
@@ -174,13 +174,9 @@ Unknown final test | s36 to s40 | 1 to 10 | 50
 
 Original AT&T/ORL photographs with public subject labels, not university identities.
 
-External evaluation. LFW contains 13,233 photos of 5,749 people. No LFW image enters the ORL gallery. See page 8 for results. Download LFW images   /   Download 6,000 pairs
+How we separated the photos. Enrollment, validation and test images are disjoint. The five people used as unknown visitors in validation are different from the five used in the final test.
 
-https://ndownloader.figshare.com/files/5976015
-
-https://ndownloader.figshare.com/files/5976006
-
-Our class. With written consent, we will collect 330 images in three sessions. Ten students will each provide 15 enrollment, 5 validation and 10 test photos. Three unenrolled volunteers will each provide 10 test photos. We will store photos locally in data/private/, never publish them and delete them on request.
+Data collection. We used public photographs for every experiment. We did not collect student photos or create a private dataset. The webcam demonstration processes frames in memory and saves no photographs.
 
 ATTENDANCE WITHOUT A REGISTER
 
@@ -244,7 +240,7 @@ The matching rule
 
 score = dot(normalize(query), normalize(template))
 
-The highest cosine score selects the identity. If it falls below the threshold, the result is Unknown. We used the OpenCV SFace example’s default threshold of 0.363 [2]. We will tune it on our own validation set before the final classroom test.
+The highest cosine score selects the identity. If it falls below the threshold, the result is Unknown. We used the OpenCV SFace example’s default threshold of 0.363 [2]. We kept this value fixed across all experiments. We have not measured accuracy in a classroom.
 
 Frames with no face or multiple faces reset live confirmation. A change of identity also restarts the five-frame count. The CSV is checked before writing, so restarting the program does not create another entry for the same student and session.
 
@@ -328,7 +324,7 @@ PROJECT 03 / COMPUTER VISION
 
 How many photos per person?
 
-We compared templates built from the first one, three or five photos per person. The networks, 30 identities, query images and 0.363 threshold stayed fixed. All three identified 60/60 known and rejected 50/50 unknown validation images.
+We compared three enrollment settings using one, three or five photos per person. Both networks, the 30 identities, queries and 0.363 threshold stayed fixed. All three identified 60/60 known and rejected 50/50 unknown validation images.
 
 IMPLEMENTATION AND DATASET REPORT
 
@@ -382,7 +378,7 @@ https://colab.research.google.com/drive/1xkvd_jYnZhg0HCoFt1dmtnMZSVOqxkaK
 
 Public GitHub repository  https://github.com/0xMalek/attendance-without-register
 
-The full project ZIP is prepared separately. GitHub provides the source and setup scripts.
+GitHub provides the source, setup instructions and results. The full project ZIP is separate.
 
 File or folder | Role in the project
 
@@ -396,7 +392,7 @@ scripts/run_public_demo.py | Rebuild the public gallery and reproduce metrics an
 
 scripts/compare_templates.py | Compare one, three and five enrollment photos on the same queries.
 
-scripts/evaluate_lfw.py | Verify LFW pairs and search the ORL gallery with external photos.
+scripts/webcam_test.py | Check recognition and duplicate prevention with a temporary gallery.
 
 scripts/run_checks.py | Run the 20 checks without accessing a physical camera.
 
@@ -434,25 +430,25 @@ YuNet: MIT. SFace: Apache 2.0. ASSET_SOURCES.json preserves source URLs, sizes a
 
 Run the notebook or the desktop application
 
-Google Colab. Choose Runtime > Run all on a CPU. If unavailable, run each cell with Shift+Enter. Section 5 demonstrates check-in and duplicate blocking. Section 6 downloads LFW separately (243 MB).
+Google Colab. Choose Runtime > Run all on a CPU. If unavailable, run each cell with Shift+Enter. Section 5 demonstrates check-in and duplicate blocking. Section 6 compares all 140 ORL predictions with the application.
 
 https://colab.research.google.com/drive/1xkvd_jYnZhg0HCoFt1dmtnMZSVOqxkaK
 
+WEBCAM_TEST.bat
+
 OPEN_DEMO.bat
 
-run_demo.bat
-
-Live demo. Malek Osama Mohammed will run OPEN_DEMO.bat on his laptop. The app passed an offline test there with both models and all 400 ORL photos available locally. The demo uses public images.
+Live demonstration. Malek Osama Mohammed will run WEBCAM_TEST.bat on his laptop. OPEN_DEMO.bat uses public photos to show the same attendance rules without a camera.
 
 ATTENDANCE WITHOUT A REGISTER
 
 PROJECT 03 / COMPUTER VISION
 
-03 + 04 / EXTERNAL EVALUATION AND CLASSROOM PLAN
+03 + 04 / ATTENDANCE LOG AND LIVE DEMO
 
-Testing faces outside the gallery
+From a match to a check-in
 
-At 0.363, we tested 6,000 LFW pairs and searched the 30-person AT&T/ORL gallery with the first photo of each LFW identity. Every unscored attempt involved multiple detected faces.
+We replayed the 140 ORL test photos as one lecture. The application checks each match against the existing log before saving a new attendance record.
 
 IMPLEMENTATION AND DATASET REPORT
 
@@ -462,31 +458,33 @@ IMPLEMENTATION AND DATASET REPORT
 ======================================================================
 
 
-LFW experiment | Attempts | Scored | No score | Result among scored cases
+Replay step | Observed result | Interpretation
 
-Pair verification | 6,000 | 4,633 | 1,367 | 4,595 correct (99.18%)
+First pass | 95 accepted photos | 90 correct matches and five mistaken matches.
 
-Gallery search | 5,749 | 5,032 | 717 | 17 accepted (0.34%)
+Saved attendance | 30 distinct rows | Each enrolled ID appears once for the lecture.
 
-Pair verification. The system matched 3 pairs of different people and missed 35 pairs of the same person. It scored 77.22% of all pairs. Counting unscored pairs as failures gives 76.58% correct overall. We used the threshold OpenCV reports for LFW [2] across all ten folds.
+Repeat attempts | 95 of 95 blocked | Repeating the accepted check-ins added no rows.
 
-Gallery search. Assuming all LFW people are unenrolled, 17 of 5,749 attempts (0.30%) produced potential false check-ins. The system rejected 5,015 photos. Unscored images do not count as rejections. The two experiments reuse photos and measure different tasks.
+Why the log needs review. The 30 rows count unique IDs. A visitor incorrectly matched to an enrolled person can still generate a record under that person’s ID. Duplicate prevention alone cannot verify who attended.
 
-Student data collection plan
+Evidence. The project includes the photo decisions in output/demo/predictions.csv and the resulting register in output/demo/attendance.csv.
 
-We will collect student photos for our class in three sessions. No volunteer session or live webcam test has taken place.
+Live webcam demonstration
 
-Session | Collection target | Images | Schedule | Responsible
+Malek can demonstrate the guided webcam check with WEBCAM_TEST.bat. Only his face should be in view. Space advances each step and Esc closes the preview.
 
-1 Enrollment | 10 enrolled students × 15 | 150 | Unscheduled | Areej Mohamed
+Step | What the audience sees | Attendance rows
 
-2 Validation | 10 enrolled students × 5 | 50 | Unscheduled | Areej Mohamed
+Before enrollment | The camera checks five frames against a public reference. | 0
 
-3 Final test | 10 enrolled students × 10
-3 unknown volunteers × 10 | 100
-30 | Unscheduled | Areej Mohamed
+Enrollment | Five new frames create a temporary face template in memory. | 0
 
-330 images planned. We will obtain written consent before capture and store student photos locally in data/private/. Photos will remain private, unpublished and deletable on request.
+First check-in | Five consecutive matches add one record for this lecture. | 1
+
+Repeat check-in | A second match leaves the original record unchanged. | 1
+
+Privacy and scope. The guided check saves no photos or face templates. It removes its temporary CSV on exit. The reported measurements come from public images, and the webcam demonstration is separate.
 
 References and attribution
 
@@ -505,10 +503,6 @@ https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
 [4] OpenCV Zoo. SFace source, model and license.
 
 https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface
-
-[5] Huang et al. Labeled Faces in the Wild. UMass Amherst. Pair protocol and data access via scikit-learn.
-
-https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_lfw_pairs.html
 
 Source notices and dataset terms are preserved in THIRD_PARTY_NOTICES.txt.
 

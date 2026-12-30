@@ -31,14 +31,6 @@ OUT = parser.parse_args().output.resolve()
 REPO_URL = 'https://github.com/0xMalek/attendance-without-register'
 COLAB_URL = 'https://colab.research.google.com/drive/1xkvd_jYnZhg0HCoFt1dmtnMZSVOqxkaK'
 DATA_URL = 'https://www.cl.cam.ac.uk/research/dtg/attarchive/pub/data/att_faces.zip'
-LFW = json.loads((PROJECT/'output/lfw/metrics.json').read_text())
-V, G = LFW['verification'], LFW['external_probes']
-LFW_URL = LFW['sources']['lfw-funneled.tgz']['url']
-PAIRS_URL = LFW['sources']['pairs.txt']['url']
-assert LFW['threshold']==0.363 and LFW['images']==13233 and LFW['identities']==5749
-assert V['scored']+V['unavailable']==V['total']==6000
-assert G['accepted']+G['rejected']==G['scored'] and G['scored']+G['unavailable']==5749
-COLLECTION_DATES = ['Unscheduled', 'Unscheduled', 'Unscheduled']
 M = json.loads((PROJECT / 'output/demo/metrics.json').read_text())
 EXPERIMENT = json.loads((PROJECT / 'output/comparison/metrics.json').read_text())
 TRIALS = [r for r in EXPERIMENT['results'] if r['split']=='test']
@@ -215,7 +207,7 @@ def code_submission(y):
     c.linkURL(COLAB_URL,(RIGHT-121,H-y-21,RIGHT-9,H-y-5),relative=0)
     plain.append(COLAB_URL)
     text(LEFT+12,y+26,'Public GitHub repository  '+REPO_URL,8.5,'Mono',INK)
-    para(LEFT+12,y+43,WIDTH-24,'The full project ZIP is prepared separately. GitHub provides the source and setup scripts.',9.0,12.0,INK)
+    para(LEFT+12,y+43,WIDTH-24,'GitHub provides the source, setup instructions and results. The full project ZIP is separate.',9.0,12.0,INK)
     if REPO_URL.startswith(('https://','http://')):
         c.linkURL(REPO_URL,(LEFT+12,H-y-40,RIGHT-12,H-y-25),relative=0)
 
@@ -229,10 +221,10 @@ text(RIGHT,43,'FINAL MODEL REPORT',8.1,'Mono',HexColor('#a9c5cf'),right=True)
 text(LEFT,112,'Attendance',44,'Light',white)
 text(LEFT,165,'without a',44,'Light',white)
 text(LEFT,218,'register',44,'Light',white)
-para(LEFT,295,267,'Face recognition for classroom attendance.<br/>Testing YuNet and SFace on AT&amp;T/ORL<br/>and Labeled Faces in the Wild.',11.1,16.5,HexColor('#c2d7dc'))
+para(LEFT,295,267,'Face recognition for classroom attendance.<br/>We tested YuNet and SFace on 400 photos<br/>from the AT&amp;T Database of Faces.',11.1,16.5,HexColor('#c2d7dc'))
 image(ASSET/'cover_faces.png',326,151,226,252)
 text(LEFT,382,'IMPLEMENTATION / DATASET / EVIDENCE',7.8,'Bold',BRIGHT,tracking=.8)
-for x, value, label in [(LEFT,'400','AT&T/ORL images'),(LEFT+180,'13,233','LFW images'),(LEFT+360,'20','automated checks passed')]:
+for x, value, label in [(LEFT,'400','AT&T/ORL images'),(LEFT+180,'140','held-out test images'),(LEFT+360,'20','automated checks passed')]:
     text(x,438,value,32,'Light',white)
     text(x,482,label,9,'Body',HexColor('#c2d7dc'))
 
@@ -244,7 +236,7 @@ code_submission(674)
 line(LEFT,751,RIGHT,751)
 text(LEFT,768,'INSIDE',7.7,'Bold',TEAL,tracking=1)
 text(LEFT+52,768,'Concept 02    Data 03    Algorithms 04    Results 05-06',8.0,'Body',INK)
-text(LEFT+52,785,'Code 07    LFW results, classroom plan and references 08',8.0,'Body',INK)
+text(LEFT+52,785,'Code 07    Attendance log, live demo and references 08',8.0,'Body',INK)
 
 # ---------------------------------------------------------------------
 # 02 - Idea, user journey, team and functional scope.
@@ -271,7 +263,7 @@ for index,(number,title,desc) in enumerate(journey):
 section(346,'Team responsibilities')
 y=table(374,['Team member','Primary contribution','Review deliverable'],[
     ['Yousuf Alqady','Webcam input, YuNet detection and face alignment.','Detection interface and camera behavior.'],
-    ['Areej Mohamed','Data collection, labeling, evaluation and report preparation.','Dataset manifest and measured results.'],
+    ['Areej Mohamed','Public data preparation, labeling, evaluation and reporting.','Dataset manifest and measured results.'],
     ['Malek Osama Mohammed','SFace matching, enrollment storage, CSV logging and integration.','End-to-end pipeline and attendance export.'],
 ],[137,190,WIDTH-327],9.25,8)
 para(LEFT,y+12,WIDTH,'All three members review the code, debug the prototype and contribute to the final demonstration.',9.1,12.8,SLATE)
@@ -284,8 +276,8 @@ para(LEFT,762,WIDTH,'<b>A photograph could fool the system.</b> The prototype ha
 # ---------------------------------------------------------------------
 # 03 - Full, original dataset and disjoint evaluation protocol.
 # ---------------------------------------------------------------------
-page('03 / THE DATASETS','Two datasets, two different roles',
-     'We use the AT&T Database of Faces (ORL) for enrollment and attendance tests [1]. Labeled Faces in the Wild (LFW) supplies a separate set of faces for verification and gallery searches [5].')
+page('03 / THE DATASET','The AT&T Database of Faces',
+     'We used the public AT&T Database of Faces, also known as ORL [1]. Each of the 40 people has ten grayscale photos. We enrolled 30 people and kept ten outside the gallery.')
 for x,value,label in [(LEFT,'400','images'),(LEFT+169,'40','anonymous subjects'),(LEFT+338,'92 x 112','pixels per image')]:
     text(x,185,value,27,'Light',TEAL)
     text(x,221,label,8.7,'Body',SLATE)
@@ -312,9 +304,8 @@ figure_y=bar_y+48
 image(ASSET/'dataset_contact_sheet.png',LEFT,figure_y,WIDTH,179)
 para(LEFT,figure_y+185,WIDTH,'Original AT&T/ORL photographs with public subject labels, not university identities.',8.5,11.8,SLATE)
 notes_y=figure_y+209
-para(LEFT,notes_y,WIDTH,f'<b>External evaluation.</b> LFW contains 13,233 photos of 5,749 people. No LFW image enters the ORL gallery. See page 8 for results. <link href="{LFW_URL}" color="#087f80">Download LFW images</link>   /   <link href="{PAIRS_URL}" color="#087f80">Download 6,000 pairs</link>',9.0,12.4)
-plain.extend([LFW_URL, PAIRS_URL])
-para(LEFT,notes_y+36,WIDTH,'<b>Our class.</b> With written consent, we will collect <b>330 images</b> in three sessions. Ten students will each provide 15 enrollment, 5 validation and 10 test photos. Three unenrolled volunteers will each provide 10 test photos. We will store photos locally in data/private/, never publish them and delete them on request.',8.8,12.0,SLATE)
+para(LEFT,notes_y,WIDTH,'<b>How we separated the photos.</b> Enrollment, validation and test images are disjoint. The five people used as unknown visitors in validation are different from the five used in the final test.',9.0,12.4)
+para(LEFT,notes_y+36,WIDTH,'<b>Data collection.</b> We used public photographs for every experiment. We did not collect student photos or create a private dataset. The webcam demonstration processes frames in memory and saves no photographs.',8.8,12.0,SLATE)
 
 # ---------------------------------------------------------------------
 # 04 - Native vector system architecture and precise matching logic.
@@ -344,7 +335,7 @@ para(LEFT,391,WIDTH,'Enrollment follows the same detect, align and embed steps. 
 
 section(454,'The matching rule')
 text(LEFT,484,'score = dot(normalize(query), normalize(template))',9.4,'Mono',TEAL)
-para(LEFT,506,WIDTH,'The highest cosine score selects the identity. If it falls below the threshold, the result is Unknown. We used the OpenCV SFace example’s default threshold of <b>0.363</b> [2]. We will tune it on our own validation set before the final classroom test.',10.0,14.0)
+para(LEFT,506,WIDTH,'The highest cosine score selects the identity. If it falls below the threshold, the result is Unknown. We used the OpenCV SFace example’s default threshold of <b>0.363</b> [2]. We kept this value fixed across all experiments. We have not measured accuracy in a classroom.',10.0,14.0)
 para(LEFT,560,WIDTH,'Frames with no face or multiple faces reset live confirmation. A change of identity also restarts the five-frame count. The CSV is checked before writing, so restarting the program does not create another entry for the same student and session.',9.5,13.4)
 
 table(620,['Setting','Value','Meaning'],[
@@ -395,7 +386,7 @@ para(LEFT,727,WIDTH,'<b>Inference averaged 15.4 ms per still image</b> across 25
 # 06 - Three real decisions and a distribution built from the CSV.
 # ---------------------------------------------------------------------
 page('04 / EXPERIMENTS AND ERRORS','How many photos per person?',
-     'We compared templates built from the first one, three or five photos per person. The networks, 30 identities, query images and 0.363 threshold stayed fixed. All three identified 60/60 known and rejected 50/50 unknown validation images.')
+     'We compared three enrollment settings using one, three or five photos per person. Both networks, the 30 identities, queries and 0.363 threshold stayed fixed. All three identified 60/60 known and rejected 50/50 unknown validation images.')
 table(174,['Photos per person','Known correct','Unknown rejected','False accepts','Overall correct'],[
     [str(r['shots'])+('   /   final' if r['shots']==5 else ''), f"{r['known_correct']}/90",
      f"{r['unknown_rejected']}/50",f"{r['unknown_false_accepts']}/50",f"{r['overall_accuracy']:.2%}"]
@@ -422,7 +413,7 @@ table(259,['File or folder','Role in the project'],[
     ['attendance/__main__.py','Capture, enroll, image-check and live attendance commands.'],
     ['scripts/run_public_demo.py','Rebuild the public gallery and reproduce metrics and the CSV replay.'],
     ['scripts/compare_templates.py','Compare one, three and five enrollment photos on the same queries.'],
-    ['scripts/evaluate_lfw.py','Verify LFW pairs and search the ORL gallery with external photos.'],
+    ['scripts/webcam_test.py','Check recognition and duplicate prevention with a temporary gallery.'],
     ['scripts/run_checks.py','Run the 20 checks without accessing a physical camera.'],
 ],[182,WIDTH-182],8.9,5.4)
 
@@ -449,32 +440,37 @@ text(right_x,557,A['opencv_zoo_commit'],7.0,'Mono',SLATE)
 para(right_x,583,WIDTH-270,'YuNet: MIT. SFace: Apache 2.0. ASSET_SOURCES.json preserves source URLs, sizes and SHA-256 hashes for 13 upstream assets.',8.4,11.7,SLATE)
 
 section(634,'Run the notebook or the desktop application',size=12.8)
-para(LEFT,659,WIDTH,'<b>Google Colab.</b> Choose Runtime > Run all on a CPU. If unavailable, run each cell with Shift+Enter. Section 5 demonstrates check-in and duplicate blocking. Section 6 downloads LFW separately (243 MB).',9.0,12.2)
+para(LEFT,659,WIDTH,'<b>Google Colab.</b> Choose Runtime > Run all on a CPU. If unavailable, run each cell with Shift+Enter. Section 5 demonstrates check-in and duplicate blocking. Section 6 compares all 140 ORL predictions with the application.',9.0,12.2)
 para(LEFT,691,WIDTH,f'<link href="{COLAB_URL}" color="#087f80"><font name="Mono">{COLAB_URL}</font></link>',8.2,11.0)
-end=command(715,'OPEN_DEMO.bat',width=WIDTH*.45)
-command(715,'run_demo.bat',width=WIDTH*.45,x=LEFT+WIDTH*.55)
-para(LEFT,751,WIDTH,'<b>Live demo.</b> Malek Osama Mohammed will run OPEN_DEMO.bat on his laptop. The app passed an offline test there with both models and all 400 ORL photos available locally. The demo uses public images.',8.6,11.5,SLATE)
+end=command(715,'WEBCAM_TEST.bat',width=WIDTH*.45)
+command(715,'OPEN_DEMO.bat',width=WIDTH*.45,x=LEFT+WIDTH*.55)
+para(LEFT,751,WIDTH,'<b>Live demonstration.</b> Malek Osama Mohammed will run WEBCAM_TEST.bat on his laptop. OPEN_DEMO.bat uses public photos to show the same attendance rules without a camera.',8.6,11.5,SLATE)
 
-# ---------------------------------------------------------------------
-# 08 - LFW verification, planned classroom data and sources.
-# ---------------------------------------------------------------------
-page('03 + 04 / EXTERNAL EVALUATION AND CLASSROOM PLAN','Testing faces outside the gallery',
-     'At 0.363, we tested 6,000 LFW pairs and searched the 30-person AT&T/ORL gallery with the first photo of each LFW identity. Every unscored attempt involved multiple detected faces.')
-table(173,['LFW experiment','Attempts','Scored','No score','Result among scored cases'],[
-    ['Pair verification','6,000',f"{V['scored']:,}",f"{V['unavailable']:,}",f"{V['true_matches']+V['true_nonmatches']:,} correct ({V['accuracy_scored']:.2%})"],
-    ['Gallery search','5,749',f"{G['scored']:,}",f"{G['unavailable']:,}",f"{G['accepted']:,} accepted ({G['acceptance_scored']:.2%})"],
-],[110,65,65,66,WIDTH-306],9.1,6.2)
-para(LEFT,263,WIDTH,f"<b>Pair verification.</b> The system matched {V['false_matches']:,} pairs of different people and missed {V['false_nonmatches']:,} pairs of the same person. It scored {V['coverage']:.2%} of all pairs. Counting unscored pairs as failures gives {V['correct_fraction_all']:.2%} correct overall. We used the threshold OpenCV reports for LFW [2] across all ten folds.",9.0,12.5)
-para(LEFT,309,WIDTH,f"<b>Gallery search.</b> Assuming all LFW people are unenrolled, {G['accepted']:,} of 5,749 attempts ({G['acceptance_per_attempt']:.2%}) produced potential false check-ins. The system rejected {G['rejected']:,} photos. Unscored images do not count as rejections. The two experiments reuse photos and measure different tasks.",9.0,12.5)
+# 08 - Log verification, live presentation and sources.
+log = M['logging_replay']
+assert log["recognized_image_attempts"] == log["deliberate_repeat_attempts"] == log["deliberate_repeats_suppressed"] == 95
+assert log["unique_csv_records"] == 30
+page('03 + 04 / ATTENDANCE LOG AND LIVE DEMO','From a match to a check-in',
+     'We replayed the 140 ORL test photos as one lecture. The application checks each match against the existing log before saving a new attendance record.')
+table(173,['Replay step','Observed result','Interpretation'],[
+    ['First pass','95 accepted photos','90 correct matches and five mistaken matches.'],
+    ['Saved attendance','30 distinct rows','Each enrolled ID appears once for the lecture.'],
+    ['Repeat attempts','95 of 95 blocked','Repeating the accepted check-ins added no rows.'],
+],[117,133,WIDTH-250],9.1,6.0)
+para(LEFT,282,WIDTH,'<b>Why the log needs review.</b> The 30 rows count unique IDs. A visitor incorrectly matched to an enrolled person can still generate a record under that person’s ID. Duplicate prevention alone cannot verify who attended.',9.2,12.6)
+para(LEFT,328,WIDTH,'<b>Evidence.</b> The project includes the photo decisions in output/demo/predictions.csv and the resulting register in output/demo/attendance.csv.',9.0,12.5,SLATE)
 
-section(365,'Student data collection plan')
-para(LEFT,390,WIDTH,'We will collect student photos for our class in three sessions. No volunteer session or live webcam test has taken place.',9.0,12.2,SLATE)
-table(417,['Session','Collection target','Images','Schedule','Responsible'],[
-    ['1 Enrollment','10 enrolled students × 15','150',COLLECTION_DATES[0],'Areej Mohamed'],
-    ['2 Validation','10 enrolled students × 5','50',COLLECTION_DATES[1],'Areej Mohamed'],
-    ['3 Final test','10 enrolled students × 10\n3 unknown volunteers × 10','100\n30',COLLECTION_DATES[2],'Areej Mohamed'],
-],[67,195,44,77,WIDTH-383],8.5,6.0)
-para(LEFT,540,WIDTH,'<b>330 images planned.</b> We will obtain written consent before capture and store student photos locally in <font name="Mono">data/private/</font>. Photos will remain private, unpublished and deletable on request.',9.2,13.0)
+section(365,'Live webcam demonstration')
+para(LEFT,390,WIDTH,'Malek can demonstrate the guided webcam check with WEBCAM_TEST.bat. Only his face should be in view. Space advances each step and Esc closes the preview.',9.0,12.2,SLATE)
+end_demo=table(423,['Step','What the audience sees','Attendance rows'],[
+    ['Before enrollment','The camera checks five frames against a public reference.','0'],
+    ['Enrollment','Five new frames create a temporary face template in memory.','0'],
+    ['First check-in','Five consecutive matches add one record for this lecture.','1'],
+    ['Repeat check-in','A second match leaves the original record unchanged.','1'],
+],[112,306,WIDTH-418],8.5,5.0)
+assert end_demo<555
+para(LEFT,end_demo+8,WIDTH,'<b>Privacy and scope.</b> The guided check saves no photos or face templates. It removes its temporary CSV on exit. The reported measurements come from public images, and the webcam demonstration is separate.',9.0,12.2)
+
 refs_y=588
 section(refs_y,'References and attribution',size=12.5)
 refs=[
@@ -482,13 +478,12 @@ refs=[
     ('[2] OpenCV. DNN-based Face Detection and Recognition.','https://docs.opencv.org/4.x/d0/dd4/tutorial_dnn_face.html'),
     ('[3] OpenCV Zoo. YuNet source, model and license.','https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet'),
     ('[4] OpenCV Zoo. SFace source, model and license.','https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface'),
-    ('[5] Huang et al. Labeled Faces in the Wild. UMass Amherst. Pair protocol and data access via scikit-learn.','https://scikit-learn.org/stable/modules/generated/sklearn.datasets.fetch_lfw_pairs.html'),
 ]
 ry=refs_y+27
 for title,url in refs:
     para(LEFT,ry,WIDTH,f'<link href="{url}" color="#087f80">{escape(title)}</link>',8.0,10.5)
     plain.append(url)
-    ry+=18
+    ry+=22
 para(LEFT,ry+4,WIDTH,'Source notices and dataset terms are preserved in THIRD_PARTY_NOTICES.txt.',7.8,10.4,SLATE)
 rect(LEFT,748,WIDTH,38,MIST,LINE,4)
 small_label(LEFT+10,755,'Requirement checklist')
@@ -502,7 +497,7 @@ assert page_index == 8
 reader=PdfReader(str(OUT))
 assert len(reader.pages)==8
 full='\n'.join(p.extract_text() for p in reader.pages)
-for token in ['90/90','45/50','5/50','330','0.363','20 automated checks']:
+for token in ['90/90','45/50','5/50','WEBCAM_TEST.bat','0.363','20 automated checks']:
     assert token in full,token
 assert len(reader.outline)==7
 if OUT != (PROJECT/'report'/REPORT_NAME).resolve():

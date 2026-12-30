@@ -5,22 +5,15 @@ plain-text companion for review; it is not the input to the PDF generator.
 
 Keep the source folder structure together. The builder reads the supplied
 report/assets images, ASSET_SOURCES.json and the existing evaluation JSON files
-under output/demo, output/comparison and output/lfw. It does not open a camera,
+under output/demo and output/comparison. It does not open a camera,
 download data or rerun evaluation.
 The smaller report-source ZIP needs no application models or raw photographs.
 
-COLLECTION DATES
+SCOPE
 
-Replace each Unscheduled entry in report/build_report.py only after the
-team has agreed on that session's date.
-
-    COLLECTION_DATES = ['Unscheduled', 'Unscheduled', 'Unscheduled']
-
-The three dates are enrollment, validation and final-test collection sessions.
-Each timeline row lists Areej Mohamed as the responsible member. REPO_URL
-already points to the public GitHub repository on the cover and page 7.
-The submission boxes describe a prepared ZIP. Update that wording only
-after the archive has actually been submitted.
+The evaluation uses the public AT&T/ORL dataset. The live demo uses
+a temporary template in memory and stores no student photos. Keep the
+university copy with student IDs private.
 
 TO REBUILD
 

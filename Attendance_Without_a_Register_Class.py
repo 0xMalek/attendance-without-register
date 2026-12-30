@@ -12,22 +12,30 @@ from zipfile import ZipFile, ZIP_DEFLATED
 from hashlib import sha256
 
 version = "073822baa3b8e3de2f8427d9d711e2a8651cb6eb"
-url = "https://github.com/0xMalek/attendance-without-register/archive/"
-source = Path("Attendance_Source_073822b.zip")
+url = "https://raw.githubusercontent.com/0xMalek/attendance-without-register/" + version + "/"
 work = Path(tempfile.mkdtemp())
+project = work / "project"
+files = [
+    "ASSET_SOURCES.json",
+    "attendance/__init__.py", "attendance/__main__.py",
+    "attendance/storage.py", "attendance/vision.py",
+    "scripts/download_assets.py", "scripts/run_public_demo.py", "scripts/run_checks.py",
+    "tests/test_cli.py", "tests/test_storage.py", "tests/test_vision.py"
+]
 
-if not source.exists():
-    source = work / source
-    urlretrieve(url + version + ".zip", source)
+digest = sha256()
+for name in files:
+    dest = project / name
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if Path(name).is_file():
+        shutil.copyfile(name, dest)
+    else:
+        urlretrieve(url + name, dest)
+    data = dest.read_bytes().replace(b"\r\n", b"\n")
+    digest.update(name.encode() + b"\0" + data + b"\0")
 
-with ZipFile(source) as files:
-    names = sorted(i.filename for i in files.infolist() if not i.is_dir())
-    data = b"".join(name.encode() + files.read(name) for name in names)
-    if sha256(data).hexdigest() != "ac1f0307c6864226306248cd983df2e99521a79cec95981ab6809e0a7d2c0889":
-        raise ValueError("The project files have changed")
-    files.extractall(work, members=[n for n in names if "/output/" not in n])
-
-project = work / ("attendance-without-register-" + version)
+if digest.hexdigest() != "5d95c12970a44a815525102e9b0320ba8c875534d4f9d537ef2e65efe9d31e94":
+    raise ValueError("The project files have changed")
 sys.path.insert(0, str(project))
 
 # Load the dataset
@@ -41,6 +49,7 @@ for file in assets:
     path = Path(file["path"])
     if path.suffix in [".onnx", ".zip"]:
         if path.exists():
+            (project / path).parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, project / path)
         download_assets.download(file, file, force=False)
 
@@ -217,7 +226,7 @@ predictions = pd.DataFrame({
 })
 print(predictions[~correct].to_string(index=False))
 
-# Test on Labeled Faces in the Wild
+# Check the application against the notebook
 
 def run_script(script, *args):
     command = [sys.executable, "scripts/" + script] + list(args)
@@ -233,27 +242,6 @@ app = app.set_index("path").loc[predictions.Photo]
 
 assert np.array_equal(app.predicted_id, y_pred)
 print("Matching predictions:", len(app), "out of", len(y_pred))
-
-cache = Path("data/lfw_cache").resolve()
-print("Processing the LFW photos...")
-run_script("evaluate_lfw.py", "--cache", str(cache))
-lfw = json.loads((output / "lfw/metrics.json").read_text())
-
-pairs = lfw["verification"]
-probes = lfw["external_probes"]
-
-print("Pairs scored:", pairs["scored"], "out of", pairs["total"])
-print("Accuracy on scored pairs:", round(pairs["accuracy_scored"] * 100, 2), "%")
-print("Correct out of all pairs:", round(pairs["correct_fraction_all"] * 100, 2), "%")
-print("False matches:", pairs["false_matches"])
-print("False non-matches:", pairs["false_nonmatches"])
-
-print("External photos:", probes["total"])
-print("Rejected:", probes["rejected"])
-print("Accepted:", probes["accepted"])
-print("No score:", probes["unavailable"])
-print("Accepted among scored:", round(probes["acceptance_scored"] * 100, 2), "%")
-print("Accepted among all:", round(probes["acceptance_per_attempt"] * 100, 2), "%")
 
 # Check the application and save the results
 
@@ -272,11 +260,8 @@ with ZipFile("Attendance_Class_Results.zip", "w", compression=ZIP_DEFLATED) as f
     for path in work.glob("*.csv"):
         file.write(path, path.name)
     file.write(folder / "manifest.csv", "manifest.csv")
-    for group in ["demo", "lfw"]:
-        for path in (output / group).iterdir():
-            if path.suffix in [".csv", ".json", ".txt"] and path.name != "gallery.json":
-                file.write(path, group + "/" + path.name)
+    for path in (output / "demo").iterdir():
+        if path.suffix in [".csv", ".json", ".txt"] and path.name != "gallery.json":
+            file.write(path, "demo/" + path.name)
 
 print("Saved Attendance_Class_Results.zip")
-
-# What we found
