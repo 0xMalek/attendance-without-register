@@ -82,7 +82,7 @@ The student journey
 
 Enroll
 
-Capture several images and save a face template.
+Use five live frames or one or more photos.
 
 02
 
@@ -94,7 +94,7 @@ Detect the face and compare it with the gallery.
 
 Confirm
 
-Require five consecutive matches to one identity.
+Live video needs five matches in a row.
 
 04
 
@@ -226,7 +226,7 @@ Cosine score >= 0.363
 
 Confirm
 
-Five matching frames
+Live camera, 5 frames
 
 06
 
@@ -392,7 +392,7 @@ scripts/run_public_demo.py | Rebuild the public gallery and reproduce metrics an
 
 scripts/compare_templates.py | Compare one, three and five enrollment photos on the same queries.
 
-scripts/webcam_test.py | Check recognition and duplicate prevention with a temporary gallery.
+laptop/attendance_window.py | Switch between camera and photo input for one class register.
 
 scripts/run_checks.py | Run the 20 checks without accessing a physical camera.
 
@@ -434,11 +434,11 @@ Google Colab. Choose Runtime > Run all on a CPU. If unavailable, run each cell w
 
 https://colab.research.google.com/drive/1xkvd_jYnZhg0HCoFt1dmtnMZSVOqxkaK
 
-WEBCAM_TEST.bat
+START_ATTENDANCE.bat
 
-OPEN_DEMO.bat
+TEST_DATASET.bat
 
-Live demonstration. Malek Osama Mohammed will run WEBCAM_TEST.bat on his laptop. OPEN_DEMO.bat uses public photos to show the same attendance rules without a camera.
+Live demonstration. START_ATTENDANCE opens Class attendance. Live camera and Upload photos share one roster, lecture and CSV. TEST_DATASET opens ORL photos with a separate register.
 
 ATTENDANCE WITHOUT A REGISTER
 
@@ -470,21 +470,21 @@ Why the log needs review. The 30 rows count unique IDs. A visitor incorrectly ma
 
 Evidence. The project includes the photo decisions in output/demo/predictions.csv and the resulting register in output/demo/attendance.csv.
 
-Live webcam demonstration
+From a photo to a live check-in
 
-Malek can demonstrate the guided webcam check with WEBCAM_TEST.bat. Only his face should be in view. Space advances each step and Esc closes the preview.
+Malek starts a new lecture. In Upload photos, he selects one or more photos of himself, enters his name and local ID, and clicks Enroll face. He then switches to Live camera.
 
 Step | What the audience sees | Attendance rows
 
-Before enrollment | The camera checks five frames against a public reference. | 0
+Enroll face | The selected photos create one temporary face template. | 0
 
-Enrollment | Five new frames create a temporary face template in memory. | 0
+Start camera | The same roster is ready. Only one face should be in view. | 0
 
-First check-in | Five consecutive matches add one record for this lecture. | 1
+Start attendance | Five consecutive matches add one record for this lecture. | 1
 
-Repeat check-in | A second match leaves the original record unchanged. | 1
+Repeat check-in | A photo of the same person adds no second row. | 1
 
-Privacy and scope. The guided check saves no photos or face templates. It removes its temporary CSV on exit. The reported measurements come from public images, and the webcam demonstration is separate.
+Privacy and scope. Closing the app clears class face templates. The CSV stays on the laptop. The app saves no photo copies. All measured results use ORL photos. Classroom accuracy remains untested.
 
 References and attribution
 

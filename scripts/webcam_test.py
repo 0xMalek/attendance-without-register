@@ -12,7 +12,7 @@ from attendance.storage import AttendanceLog, Gallery
 from attendance.vision import FaceEngine
 
 
-def walkthrough(frames, display, folder):
+def walkthrough(frames, display, folder, pause=None):
     engine = FaceEngine(ROOT / "models")
     gallery = Gallery(folder / "temporary.json")
     public = ROOT / "data/public_samples/orl/s1"
@@ -25,6 +25,12 @@ def walkthrough(frames, display, folder):
         "Enrolling locally: look at the camera",
         "Check in: face the camera again",
         "Repeat check-in: testing duplicate prevention",
+    ]
+    milestones = [
+        "Unknown face  |  No attendance recorded",
+        "Enrolled in memory  |  No photos saved",
+        "Recognized  |  1 attendance row",
+        "Duplicate blocked  |  Still 1 attendance row",
     ]
     stage, streak, vectors = 0, 0, []
     for frame in frames:
@@ -54,6 +60,8 @@ def walkthrough(frames, display, folder):
             if added != (stage == 2) or len(AttendanceLog(log).rows()) != 1:
                 raise RuntimeError("Unexpected attendance log state.")
             print("Recognized and logged." if added else "Duplicate blocked. Exactly one row.", flush=True)
+        if pause and not pause(milestones[stage], stage == 3):
+            return stage == 3
         stage += 1
         streak = 0
         if stage == len(messages):
@@ -62,7 +70,7 @@ def walkthrough(frames, display, folder):
 
 
 def camera_test():
-    title = "Attendance  /  local webcam test"
+    title = "Attendance without a register  /  Live demo"
     camera = cv2.VideoCapture(0, cv2.CAP_DSHOW if sys.platform == "win32" else cv2.CAP_ANY)
     try:
         if not camera.isOpened():
@@ -80,16 +88,28 @@ def camera_test():
                 return False
             return "start" if key == 32 else True
 
+        def pause(message, finished):
+            hint = "SPACE to finish" if finished else "SPACE to continue"
+            until = time.monotonic() + 90
+            while time.monotonic() < until:
+                ok, frame = camera.read()
+                if not ok:
+                    raise RuntimeError("Camera stopped during the demonstration.")
+                key = display(frame, message, hint)
+                if not key or key == "start":
+                    return bool(key)
+            return False
+
         def frames():
             started = False
-            end = time.monotonic() + 90
+            end = time.monotonic() + 450
             while time.monotonic() < end:
                 ok, frame = camera.read()
                 if not ok:
                     raise RuntimeError("The camera opened but did not return a frame.")
                 if not started:
                     choice = display(frame, "Only your face should be in view. No photos saved.",
-                                     "SPACE to start a temporary test")
+                                     "SPACE to start the demonstration")
                     if not choice:
                         return
                     started = choice == "start"
@@ -97,7 +117,7 @@ def camera_test():
                     yield frame
 
         with tempfile.TemporaryDirectory() as folder:
-            return walkthrough(frames(), display, Path(folder))
+            return walkthrough(frames(), display, Path(folder), pause)
     finally:
         camera.release()
         cv2.destroyAllWindows()

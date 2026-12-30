@@ -246,9 +246,9 @@ page('01 + 02 / THE IDEA AND THE TEAM','A practical attendance workflow',
      problem='Paper registers are slow to complete and take time away from teaching. They also allow proxy attendance when one student signs for another.')
 section(188,'The student journey')
 journey = [
-    ('01','Enroll','Capture several images and save a face template.'),
+    ('01','Enroll','Use five live frames or one or more photos.'),
     ('02','Recognize','Detect the face and compare it with the gallery.'),
-    ('03','Confirm','Require five consecutive matches to one identity.'),
+    ('03','Confirm','Live video needs five matches in a row.'),
     ('04','Record','Save one check-in for the student and session.'),
 ]
 gap=15; nw=(WIDTH-3*gap)/4
@@ -318,7 +318,7 @@ node_w=145; node_h=65; node_gap=(WIDTH-3*node_w)/2
 xs=[LEFT+i*(node_w+node_gap) for i in range(3)]
 nodes=[(0,204,'01','Detect','YuNet + five landmarks'),(1,204,'02','Align','Crop a normalized face'),
        (2,204,'03','Embed','SFace: 128 values'),(2,310,'04','Match','Cosine score >= 0.363'),
-       (1,310,'05','Confirm','Five matching frames'),(0,310,'06','Record','Student + session in CSV')]
+       (1,310,'05','Confirm','Live camera, 5 frames'),(0,310,'06','Record','Student + session in CSV')]
 for col,yy,n,tt,sub in nodes:
     xx=xs[col]
     rect(xx,yy,node_w,node_h,MIST,LINE,6)
@@ -413,7 +413,7 @@ table(259,['File or folder','Role in the project'],[
     ['attendance/__main__.py','Capture, enroll, image-check and live attendance commands.'],
     ['scripts/run_public_demo.py','Rebuild the public gallery and reproduce metrics and the CSV replay.'],
     ['scripts/compare_templates.py','Compare one, three and five enrollment photos on the same queries.'],
-    ['scripts/webcam_test.py','Check recognition and duplicate prevention with a temporary gallery.'],
+    ['laptop/attendance_window.py','Switch between camera and photo input for one class register.'],
     ['scripts/run_checks.py','Run the 20 checks without accessing a physical camera.'],
 ],[182,WIDTH-182],8.9,5.4)
 
@@ -442,9 +442,9 @@ para(right_x,583,WIDTH-270,'YuNet: MIT. SFace: Apache 2.0. ASSET_SOURCES.json pr
 section(634,'Run the notebook or the desktop application',size=12.8)
 para(LEFT,659,WIDTH,'<b>Google Colab.</b> Choose Runtime > Run all on a CPU. If unavailable, run each cell with Shift+Enter. Section 5 demonstrates check-in and duplicate blocking. Section 6 compares all 140 ORL predictions with the application.',9.0,12.2)
 para(LEFT,691,WIDTH,f'<link href="{COLAB_URL}" color="#087f80"><font name="Mono">{COLAB_URL}</font></link>',8.2,11.0)
-end=command(715,'WEBCAM_TEST.bat',width=WIDTH*.45)
-command(715,'OPEN_DEMO.bat',width=WIDTH*.45,x=LEFT+WIDTH*.55)
-para(LEFT,751,WIDTH,'<b>Live demonstration.</b> Malek Osama Mohammed will run WEBCAM_TEST.bat on his laptop. OPEN_DEMO.bat uses public photos to show the same attendance rules without a camera.',8.6,11.5,SLATE)
+end=command(715,'START_ATTENDANCE.bat',width=WIDTH*.45)
+command(715,'TEST_DATASET.bat',width=WIDTH*.45,x=LEFT+WIDTH*.55)
+para(LEFT,751,WIDTH,'<b>Live demonstration.</b> START_ATTENDANCE opens Class attendance. Live camera and Upload photos share one roster, lecture and CSV. TEST_DATASET opens ORL photos with a separate register.',8.6,11.5,SLATE)
 
 # 08 - Log verification, live presentation and sources.
 log = M['logging_replay']
@@ -460,16 +460,16 @@ table(173,['Replay step','Observed result','Interpretation'],[
 para(LEFT,282,WIDTH,'<b>Why the log needs review.</b> The 30 rows count unique IDs. A visitor incorrectly matched to an enrolled person can still generate a record under that person’s ID. Duplicate prevention alone cannot verify who attended.',9.2,12.6)
 para(LEFT,328,WIDTH,'<b>Evidence.</b> The project includes the photo decisions in output/demo/predictions.csv and the resulting register in output/demo/attendance.csv.',9.0,12.5,SLATE)
 
-section(365,'Live webcam demonstration')
-para(LEFT,390,WIDTH,'Malek can demonstrate the guided webcam check with WEBCAM_TEST.bat. Only his face should be in view. Space advances each step and Esc closes the preview.',9.0,12.2,SLATE)
+section(365,'From a photo to a live check-in')
+para(LEFT,390,WIDTH,'Malek starts a new lecture. In Upload photos, he selects one or more photos of himself, enters his name and local ID, and clicks Enroll face. He then switches to Live camera.',9.0,12.2,SLATE)
 end_demo=table(423,['Step','What the audience sees','Attendance rows'],[
-    ['Before enrollment','The camera checks five frames against a public reference.','0'],
-    ['Enrollment','Five new frames create a temporary face template in memory.','0'],
-    ['First check-in','Five consecutive matches add one record for this lecture.','1'],
-    ['Repeat check-in','A second match leaves the original record unchanged.','1'],
+    ['Enroll face','The selected photos create one temporary face template.','0'],
+    ['Start camera','The same roster is ready. Only one face should be in view.','0'],
+    ['Start attendance','Five consecutive matches add one record for this lecture.','1'],
+    ['Repeat check-in','A photo of the same person adds no second row.','1'],
 ],[112,306,WIDTH-418],8.5,5.0)
 assert end_demo<555
-para(LEFT,end_demo+8,WIDTH,'<b>Privacy and scope.</b> The guided check saves no photos or face templates. It removes its temporary CSV on exit. The reported measurements come from public images, and the webcam demonstration is separate.',9.0,12.2)
+para(LEFT,end_demo+8,WIDTH,'<b>Privacy and scope.</b> Closing the app clears class face templates. The CSV stays on the laptop. The app saves no photo copies. All measured results use ORL photos. Classroom accuracy remains untested.',9.0,12.2)
 
 refs_y=588
 section(refs_y,'References and attribution',size=12.5)
@@ -497,7 +497,7 @@ assert page_index == 8
 reader=PdfReader(str(OUT))
 assert len(reader.pages)==8
 full='\n'.join(p.extract_text() for p in reader.pages)
-for token in ['90/90','45/50','5/50','WEBCAM_TEST.bat','0.363','20 automated checks']:
+for token in ['90/90','45/50','5/50','START_ATTENDANCE.bat','0.363','20 automated checks']:
     assert token in full,token
 assert len(reader.outline)==7
 if OUT != (PROJECT/'report'/REPORT_NAME).resolve():

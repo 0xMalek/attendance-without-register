@@ -4,8 +4,14 @@ Computer vision project by Yousuf Alqady, Areej Mohamed and Malek Osama Mohammed
 This project uses a webcam, YuNet face detection, SFace face embeddings and
 cosine similarity to identify an enrolled student and save attendance to CSV.
 It supports one student at a time. Faces labeled Unknown do not create a row. False matches can still occur.
-A student's ID is recorded only once for the same session, including after a
-program restart. A different lecture should use a different session ID.
+A student ID can appear only once per lecture. Use New lecture for a fresh
+register. The ORL demo has its own register.
+
+WINDOWS SETUP
+
+Extract the source ZIP and open START_ATTENDANCE.bat. First setup needs
+Python 3.10 through 3.12 and internet access to install dependencies and
+download the models and ORL dataset. TEST_DATASET.bat opens the ORL demo.
 
 GOOGLE COLAB
 
@@ -33,21 +39,22 @@ Attendance_Class_Results.zip.
 
 LIVE DEMONSTRATION ON WINDOWS
 
-Malek Osama Mohammed will demonstrate the application on his laptop.
-Close other camera apps, keep one face in view and run WEBCAM_TEST.bat.
-Press Space to start and after each result. Press Esc to close the preview.
+Open START_ATTENDANCE.bat. Under Class attendance, select Upload photos.
+Choose one or more photos of one person, enter a name and local ID, and
+select Enroll face. Repeat for each person. Switch to Live camera, then
+choose Start camera and Start attendance. Five consecutive matches record
+a check-in. Switching away from the camera turns it off.
 
-1. The system checks the presenter against a public reference.
-2. Five frames enroll the presenter in memory.
-3. Five matches create one attendance row for this lecture.
-4. The second check-in leaves the log at one row.
+You can also enroll with five camera frames and check in from a single
+photo. Both inputs share one class roster, lecture and CSV. An ID can only
+check in once per lecture. Export CSV saves the current lecture.
 
-No photo or template is saved. The temporary CSV is deleted on exit.
-To rehearse with public photos and no webcam, run
-    python scripts/webcam_test.py --self-test
+New lecture keeps the enrolled faces. Closing the app clears face templates
+and retains local CSV logs. The app saves no copies of selected photos.
+TEST_DATASET.bat opens ORL photos with its own separate register.
 
-OPEN_DEMO.bat uses public still photos and supports CSV export. The offline
-checks used both models and all 400 ORL photos on the presentation laptop.
+WEBCAM_TEST.bat is a separate guided test. OPEN_DEMO.bat runs the
+standalone public photo demonstration.
 
 GET STARTED
 

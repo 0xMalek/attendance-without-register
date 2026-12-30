@@ -4,6 +4,12 @@ A classroom attendance prototype built for Computer Vision Project 03. YuNet det
 
 [Open in Colab](https://colab.research.google.com/drive/1xkvd_jYnZhg0HCoFt1dmtnMZSVOqxkaK) · [Notebook](Attendance_Without_a_Register.ipynb) · [Python version](Attendance_Without_a_Register_Class.py) · [Eight-page report](report/Attendance_Without_a_Register_Project_Report.pdf) · [Download source ZIP](https://github.com/0xMalek/attendance-without-register/archive/refs/heads/main.zip) · [Command reference](README.txt)
 
+## Windows application
+
+Extract the source ZIP, then open **START_ATTENDANCE.bat**. First setup needs Python 3.10–3.12 and an internet connection to install dependencies and download both models and all 400 AT&T/ORL photos.
+
+**Class attendance** shares one register between the live camera and uploaded photos. **TEST_DATASET.bat** opens the separate ORL demo. [Project mind map](report/Project%20Mind%20Map.pdf)
+
 ## Executed notebook
 
 The notebook retains the original ORL results from Colab. We ran all 27 code cells of the revised notebook locally. All 20 checks passed, and the notebook and desktop application agreed on all 140 ORL test images. [Download the Colab results](output/colab/Attendance_Class_Colab_Results.zip) for the predictions, attendance log, comparison table and test output.
@@ -41,11 +47,16 @@ The team wrote the attendance package (`vision.py`, `storage.py` and `__main__.p
 
 ## Live demonstration on Windows
 
-Malek Osama Mohammed will present the application on his laptop. Close other camera applications and keep one face in view. The live demonstration uses a temporary face template in memory. It saves no photos.
+Open **START_ATTENDANCE.bat** and select **Class attendance**. Both inputs use the same enrolled faces, lecture and CSV. Choose **New lecture** to start a fresh register with the same people.
 
-For a guided webcam check, open WEBCAM_TEST.bat. Press Space to begin and again after each result. Esc closes the preview. A successful check moves from an unknown face to enrollment, then records one check-in and blocks the duplicate. This guided test removes its temporary CSV on exit.
+1. Select **Upload photos** and click **Choose photos**. Use one or more pictures of one person. Enter their name and local ID, then click **Enroll face**. Repeat for each person.
+2. Switch to **Live camera**. Click **Start camera**, then **Start attendance**. Five consecutive matches record one check-in. Switching away turns the camera off.
+3. To check in from a file, choose a single new photo under **Upload photos** and click **Check in**. You can also enroll from five live frames and check in by photo. Each ID can appear only once per lecture across both inputs.
+4. **Export CSV** saves the combined class register for this lecture.
 
-OPEN_DEMO.bat uses ORL still images and supports CSV export. The first setup uses Python 3.10–3.12 and installs dependencies. The first GitHub setup also downloads the models and ORL images.
+**TEST_DATASET.bat** opens **ORL photos**, which has a separate roster and register. Photos 1 through 90 show enrolled people. Photos 91 through 140 show visitors.
+
+The app reads selected files locally. It saves no photo copies and clears camera and upload templates on exit. The logs stay on the laptop. The separate WEBCAM_TEST.bat and OPEN_DEMO.bat launchers run the guided webcam test and standalone photo demo.
 
 ## Reproduce the experiments
 
